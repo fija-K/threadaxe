@@ -1,9 +1,9 @@
 # Frontend progress — Fija only
 
-Last update: 2026-12-25 (scaffold initialization)
-Active branch: not started; create feature/fe-001-ui-foundation from develop after Git setup.
+Last update: 2026-12-25 (FE-001 Dark Neo-Brutalist Storefront & Admin UI foundation)
+Active branch: feature/fe-001-ui-foundation
 Current task: FE-001
-Status: PLANNED for Fija’s UI work (starter shells VERIFIED)
+Status: VERIFIED (UI foundation implemented with explicit mock fixtures; `pnpm check` passed)
 
 ## What exists
 - apps/storefront and apps/admin Next.js skeletons, each with bare development page. No design from previous prototype.
@@ -30,5 +30,6 @@ Initial lockfile resolved; real GitHub repo not configured. Catalogue/auth contr
 | Date/time | Task | Branch/commit | Changed paths | Checks / outcome | Next |
 |---|---|---|---|---|---|
 | 2026-12-25 | FE-001 | Uncommitted starter | apps/storefront, apps/admin, packages/ui | Source created; install, typecheck, build, local shell/media smoke checks passed | Fija implements own UI |
+| 2026-12-25 | FE-001 | feature/fe-001-ui-foundation | packages/ui/src/index.ts, apps/storefront/app/**, apps/storefront/src/**, apps/admin/app/** | `pnpm brand:sync` + `pnpm check` (brand:check, 6/6 typecheck, 3/3 Next.js builds) PASSED | Review PR, connect to Ahaitsham's `/api/v1` routes when ready |
 
 Append a new row per session; record contract/handoff links and known bugs below. Never edit backend log.
