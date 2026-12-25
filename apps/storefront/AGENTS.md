@@ -1,0 +1,2 @@
+# Storefront — Fija
+Read ../../AGENTS.md first. UI design is Fija's own; the initial page is only a shell. Use approved assets from ../../threadAxe-brand-kit (reference guide, tokens, local fonts). Use generated `/brand/logos/...` assets; do not redesign logo or invent unrelated palette. Consume the versioned API or explicitly isolated fixtures during development. Do not build payment, shipping, database or inventory logic here. Coordinate with Ahaitsham if needed.

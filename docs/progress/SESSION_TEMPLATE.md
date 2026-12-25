@@ -1,0 +1,12 @@
+# Session checkpoint (append to your owner log)
+- Date/time + timezone:
+- Owner:
+- Task ID and status: PLANNED / IN_PROGRESS / BLOCKED / READY_FOR_REVIEW / READY_FOR_INTEGRATION / VERIFIED
+- Branch / commit / PR:
+- Scope and exact changed files:
+- Implemented behavior (not plans):
+- Checks actually run, commands and outcomes:
+- Unverified assumptions, blockers and bugs:
+- Contract/ADR/handoff links:
+- Exact next step:
+- Uncommitted work, if any:

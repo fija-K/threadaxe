@@ -1,0 +1,2 @@
+# Database workspace
+Owner: Ahaitsham. This package is reserved for the Prisma schema, migrations, seed data and server-only database client. The schema is a datasource shell with no models yet. Do not migrate until the domain model, auth schema and development database have been agreed. Keep production and development separate. Copy .env.example to .env locally before generating a client. Never commit secrets. Only the API may import the eventual database client.

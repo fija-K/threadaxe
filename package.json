@@ -1,0 +1,23 @@
+{
+  "name": "threadaxe",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@11.25.0",
+  "engines": {"node": ">=22"},
+  "scripts": {
+    "dev": "turbo run dev",
+    "dev:storefront": "pnpm --filter @threadaxe/storefront dev",
+    "dev:admin": "pnpm --filter @threadaxe/admin dev",
+    "dev:api": "pnpm --filter @threadaxe/api dev",
+    "build": "turbo run build",
+    "typecheck": "turbo run typecheck",
+    "check": "pnpm brand:check && pnpm typecheck && pnpm build",
+    "brand:sync": "node scripts/sync-brand.mjs",
+    "brand:check": "node scripts/sync-brand.mjs --check",
+    "db:generate": "pnpm --filter @threadaxe/database db:generate"
+  },
+  "devDependencies": {
+    "turbo": "^2.5.0",
+    "typescript": "^5.9.0"
+  }
+}
