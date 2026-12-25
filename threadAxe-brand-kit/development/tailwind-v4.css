@@ -1,0 +1,25 @@
+/* Import tokens.css before this file, after @import "tailwindcss". */
+@theme inline {
+  --color-ta-background: var(--ta-background);
+  --color-ta-surface: var(--ta-surface);
+  --color-ta-foreground: var(--ta-foreground);
+  --color-ta-muted: var(--ta-muted);
+  --color-ta-border: var(--ta-border);
+  --color-ta-primary: var(--ta-primary);
+  --color-ta-primary-foreground: var(--ta-primary-foreground);
+  --color-ta-accent: var(--ta-accent);
+  --color-ta-accent-foreground: var(--ta-accent-foreground);
+  --color-ta-success: var(--ta-success);
+  --color-ta-warning: var(--ta-warning);
+  --color-ta-danger: var(--ta-danger);
+  --color-ta-info: var(--ta-info);
+  --color-ta-success-background: var(--ta-success-background);
+  --color-ta-warning-background: var(--ta-warning-background);
+  --color-ta-danger-background: var(--ta-danger-background);
+  --color-ta-info-background: var(--ta-info-background);
+  --font-display: var(--ta-font-display);
+  --font-sans: var(--ta-font-body);
+  --radius-ta-sm: var(--ta-radius-sm);
+  --radius-ta-md: var(--ta-radius-md);
+  --radius-ta-lg: var(--ta-radius-lg);
+}

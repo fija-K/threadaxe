@@ -1,0 +1,93 @@
+/* ThreadAxe shared storefront and admin tokens. Import globally. */
+:root {
+  --ta-color-ink: #101010;
+  --ta-color-bone: #F3F0E9;
+  --ta-color-white: #FFFFFF;
+  --ta-color-graphite: #262626;
+  --ta-color-ash: #666666;
+  --ta-color-line: #D9D6D0;
+  --ta-color-signal: #B3262E;
+  --ta-color-success: #146744;
+  --ta-color-warning: #795100;
+  --ta-color-danger: #A62332;
+  --ta-color-info: #255E9D;
+  --ta-background: #F3F0E9;
+  --ta-surface: #FFFFFF;
+  --ta-foreground: #101010;
+  --ta-muted: #666666;
+  --ta-border: #D9D6D0;
+  --ta-primary: #101010;
+  --ta-primary-foreground: #FFFFFF;
+  --ta-accent: #B3262E;
+  --ta-accent-foreground: #FFFFFF;
+  --ta-success: #146744;
+  --ta-warning: #795100;
+  --ta-danger: #A62332;
+  --ta-info: #255E9D;
+  --ta-success-background: #E5F4EB;
+  --ta-warning-background: #FFF0CE;
+  --ta-danger-background: #FAE7E9;
+  --ta-info-background: #E8F2FF;
+  --ta-font-display: Space Grotesk, Arial, sans-serif;
+  --ta-font-body: Inter, Arial, sans-serif;
+  --ta-font-mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+  --ta-text-display: clamp(2.75rem, 7vw, 6rem);
+  --ta-text-h1: clamp(2rem, 5vw, 3.5rem);
+  --ta-text-h2: 2rem;
+  --ta-text-h3: 1.5rem;
+  --ta-text-body: 1rem;
+  --ta-text-small: .875rem;
+  --ta-text-caption: .75rem;
+  --ta-space-1: 4px;
+  --ta-space-2: 8px;
+  --ta-space-3: 12px;
+  --ta-space-4: 16px;
+  --ta-space-5: 20px;
+  --ta-space-6: 24px;
+  --ta-space-8: 32px;
+  --ta-space-10: 40px;
+  --ta-space-12: 48px;
+  --ta-space-16: 64px;
+  --ta-space-24: 96px;
+  --ta-radius-none: 0px;
+  --ta-radius-sm: 4px;
+  --ta-radius-md: 8px;
+  --ta-radius-lg: 12px;
+  --ta-radius-pill: 9999px;
+  --ta-shadow-subtle: 0 2px 8px rgba(16, 16, 16, .08);
+  --ta-motion-fast: 150ms;
+  --ta-motion-normal: 250ms;
+  --ta-motion-slow: 400ms;
+  --ta-motion-easing: cubic-bezier(.2,.7,.3,1);
+  --ta-breakpoint-sm: 640px;
+  --ta-breakpoint-md: 768px;
+  --ta-breakpoint-lg: 1024px;
+  --ta-breakpoint-xl: 1280px;
+  --ta-breakpoint-2xl: 1536px;
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  --ta-background: #101010;
+  --ta-surface: #1D1D1D;
+  --ta-foreground: #F3F0E9;
+  --ta-muted: #B5B5B5;
+  --ta-border: #383838;
+  --ta-primary: #F3F0E9;
+  --ta-primary-foreground: #101010;
+  --ta-accent: #E86870;
+  --ta-accent-foreground: #101010;
+  --ta-success: #70C99C;
+  --ta-warning: #E8BD68;
+  --ta-danger: #FF9299;
+  --ta-info: #8DC3FF;
+  --ta-success-background: #173D2A;
+  --ta-warning-background: #463416;
+  --ta-danger-background: #4A2029;
+  --ta-info-background: #183650;
+  color-scheme: dark;
+}
+/* Framework fonts may override --ta-font-display and --ta-font-body. */
+:focus-visible { outline: 2px solid var(--ta-accent); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  :root { --ta-motion-fast: 0ms; --ta-motion-normal: 0ms; --ta-motion-slow: 0ms; }
+}

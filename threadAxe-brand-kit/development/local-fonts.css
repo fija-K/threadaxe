@@ -1,0 +1,7 @@
+/* Optional offline font setup. Copy assets/fonts to public/brand/fonts.
+   This bundles the licensed static regular/bold faces; use next/font/google
+   for additional intermediate weights instead of this file if required. */
+@font-face { font-family: Inter; src: url('/brand/fonts/inter/Inter_400Regular.ttf') format('truetype'); font-style: normal; font-weight: 400; font-display: swap; }
+@font-face { font-family: Inter; src: url('/brand/fonts/inter/Inter_700Bold.ttf') format('truetype'); font-style: normal; font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Space Grotesk'; src: url('/brand/fonts/space-grotesk/SpaceGrotesk_400Regular.ttf') format('truetype'); font-style: normal; font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Space Grotesk'; src: url('/brand/fonts/space-grotesk/SpaceGrotesk_700Bold.ttf') format('truetype'); font-style: normal; font-weight: 700; font-display: swap; }
