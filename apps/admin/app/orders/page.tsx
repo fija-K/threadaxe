@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 type QueueOrder = {
   id: string;
@@ -41,15 +41,28 @@ const INITIAL_ORDERS: QueueOrder[] = [
 export default function AdminOrdersPage() {
   const [orders, setOrders] = useState<QueueOrder[]>(INITIAL_ORDERS);
 
+  useEffect(() => {
+    const saved = window.localStorage.getItem("threadaxe_admin_orders");
+    if (saved) {
+      try {
+        setOrders(JSON.parse(saved) as QueueOrder[]);
+      } catch {
+        // ignore invalid storage
+      }
+    }
+  }, []);
+
   function cycleStatus(id: string) {
-    setOrders((prev) =>
-      prev.map((o) => {
+    setOrders((prev) => {
+      const nextList = prev.map((o) => {
         if (o.id !== id) return o;
-        const next =
+        const next: QueueOrder["status"] =
           o.status === "PENDING" ? "PRESSED" : o.status === "PRESSED" ? "SHIPPED" : "PENDING";
         return { ...o, status: next };
-      })
-    );
+      });
+      window.localStorage.setItem("threadaxe_admin_orders", JSON.stringify(nextList));
+      return nextList;
+    });
   }
 
   return (

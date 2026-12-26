@@ -1,3 +1,73 @@
 @import "tailwindcss";
 @import "./brand.generated.css";
-html { color: var(--ta-foreground); background: var(--ta-background); font-family: var(--ta-font-body); }
+
+:root,
+html.dark {
+  --ta-ui-bg: #060708;
+  --ta-ui-surface: #101010;
+  --ta-ui-fg: #f3f0e9;
+  --ta-ui-muted: #a1a1aa;
+  --ta-ui-border: #27272a;
+  --ta-ui-border-strong: #3f3f46;
+  --ta-ui-invert-bg: #f3f0e9;
+  --ta-ui-invert-fg: #060708;
+}
+
+html.light {
+  --ta-ui-bg: #f3f0e9;
+  --ta-ui-surface: #ffffff;
+  --ta-ui-fg: #101010;
+  --ta-ui-muted: #52525b;
+  --ta-ui-border: #d9d6d0;
+  --ta-ui-border-strong: #a1a1aa;
+  --ta-ui-invert-bg: #101010;
+  --ta-ui-invert-fg: #f3f0e9;
+}
+
+html {
+  color: var(--ta-ui-fg);
+  background: var(--ta-ui-bg);
+  font-family: var(--ta-font-body);
+}
+
+html.light body,
+html.light .bg-\[\#060708\] {
+  background-color: var(--ta-ui-bg) !important;
+  color: var(--ta-ui-fg) !important;
+}
+
+html.light .bg-\[\#101010\] {
+  background-color: var(--ta-ui-surface) !important;
+}
+
+html.light .text-\[\#F3F0E9\] {
+  color: var(--ta-ui-fg) !important;
+}
+
+html.light .text-\[\#D4D4D8\],
+html.light .text-\[\#A1A1AA\],
+html.light .text-\[\#71717A\] {
+  color: var(--ta-ui-muted) !important;
+}
+
+html.light .border-\[\#27272A\],
+html.light .divide-\[\#27272A\] > :not(:last-child) {
+  border-color: var(--ta-ui-border) !important;
+}
+
+html.light .border-\[\#3F3F46\] {
+  border-color: var(--ta-ui-border-strong) !important;
+}
+
+html.light .border-\[\#F3F0E9\] {
+  border-color: var(--ta-ui-fg) !important;
+}
+
+html.light .bg-\[\#F3F0E9\] {
+  background-color: var(--ta-ui-invert-bg) !important;
+  color: var(--ta-ui-invert-fg) !important;
+}
+
+html.light .text-\[\#060708\] {
+  color: var(--ta-ui-invert-fg) !important;
+}

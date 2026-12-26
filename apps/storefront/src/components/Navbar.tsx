@@ -4,10 +4,12 @@ import { useState } from "react";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { useBagStore } from "@/src/store/bag-store";
+import { ThemeToggleButton, useTheme } from "@/src/components/ThemeProvider";
 
 export function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { items, openBag } = useBagStore();
+  const { theme } = useTheme();
   const totalCount = items.reduce((sum, i) => sum + i.qty, 0);
 
   return (
@@ -31,7 +33,11 @@ export function Navbar() {
 
           <Link href="/" className="flex items-center gap-3">
             <img
-              src="/brand/logos/threadaxe-wordmark-white.svg"
+              src={
+                theme === "light"
+                  ? "/brand/logos/threadaxe-wordmark-black.svg"
+                  : "/brand/logos/threadaxe-wordmark-white.svg"
+              }
               alt="ThreadAxe"
               className="h-5 w-auto"
             />
@@ -57,6 +63,8 @@ export function Navbar() {
               B2B BULK
             </Link>
           </div>
+
+          <ThemeToggleButton />
 
           <button
             type="button"

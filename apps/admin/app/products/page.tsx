@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { formatInrFromPaise } from "@threadaxe/ui";
 
 type AdminProduct = {
@@ -59,6 +59,25 @@ const INITIAL_PRODUCTS: AdminProduct[] = [
 
 export default function AdminProductsPage() {
   const [products, setProducts] = useState<AdminProduct[]>(INITIAL_PRODUCTS);
+
+  useEffect(() => {
+    const saved = window.localStorage.getItem("threadaxe_admin_products");
+    if (saved) {
+      try {
+        setProducts(JSON.parse(saved) as AdminProduct[]);
+      } catch {
+        // ignore invalid storage
+      }
+    }
+  }, []);
+
+  function updateProducts(updater: (prev: AdminProduct[]) => AdminProduct[]) {
+    setProducts((prev) => {
+      const next = updater(prev);
+      window.localStorage.setItem("threadaxe_admin_products", JSON.stringify(next));
+      return next;
+    });
+  }
   const [showForm, setShowForm] = useState(false);
   const [title, setTitle] = useState("");
   const [category, setCategory] = useState<"TEES" | "HOODIES">("TEES");
@@ -79,13 +98,13 @@ export default function AdminProductsPage() {
       stickerFinish,
       status: "DRAFT",
     };
-    setProducts((prev) => [newItem, ...prev]);
+    updateProducts((prev) => [newItem, ...prev]);
     setTitle("");
     setShowForm(false);
   }
 
   function toggleStatus(id: string) {
-    setProducts((prev) =>
+    updateProducts((prev) =>
       prev.map((p) =>
         p.id === id
           ? { ...p, status: p.status === "PUBLISHED" ? "DRAFT" : "PUBLISHED" }
