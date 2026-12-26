@@ -10,6 +10,8 @@ import {
 } from "@/src/lib/catalog";
 import { ProductCard } from "@/src/components/ProductCard";
 import { GarmentPreview } from "@/src/components/GarmentGraphic";
+import { ProductReelsTheater } from "@/src/components/ProductReelsTheater";
+import { useProductReels, useProducts } from "@/src/hooks/use-catalog";
 import { useBagStore } from "@/src/store/bag-store";
 
 const SIZES: GarmentSize[] = ["S", "M", "L", "XL"];
@@ -20,7 +22,9 @@ export default function StorefrontHomePage() {
   const [mobileSize, setMobileSize] = useState<GarmentSize>("M");
   const addItem = useBagStore((s) => s.addItem);
 
-  const featuredProduct = MOCK_PRODUCTS[1]; // Box Hoodie - 02
+  const { data: products = MOCK_PRODUCTS } = useProducts();
+  const { data: reels = MOCK_REELS } = useProductReels();
+  const featuredProduct = products[1] ?? products[0]; // Box Hoodie - 02
 
   return (
     <div className="pb-20 md:pb-12">
@@ -165,6 +169,9 @@ export default function StorefrontHomePage() {
         </div>
       </section>
 
+      {/* ================= COD-STYLE TACTICAL PRODUCT REELS ================= */}
+      <ProductReelsTheater />
+
       {/* ================= 9:16 SHOPPABLE REELS STRIP (Variation B) ================= */}
       <section className="mx-auto max-w-[1440px] border-b border-[#27272A] px-4 py-6 sm:px-6">
         <div className="mb-4 flex items-center justify-between">
@@ -172,16 +179,16 @@ export default function StorefrontHomePage() {
             9:16 REELS // IN MOTION
           </p>
           <Link
-            href="/shop"
+            href="/reels"
             className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#F3F0E9] underline"
           >
-            VIEW ALL
+            OPEN REELS HUB
           </Link>
         </div>
 
         <div className="flex gap-3 overflow-x-auto pb-2">
-          {MOCK_REELS.map((reel) => {
-            const product = MOCK_PRODUCTS.find((p) => p.slug === reel.productSlug) ?? MOCK_PRODUCTS[0];
+          {reels.map((reel) => {
+            const product = products.find((p) => p.slug === reel.productSlug) ?? products[0];
             return (
               <Link
                 key={reel.id}
@@ -256,7 +263,7 @@ export default function StorefrontHomePage() {
             gridCols === 2 ? "grid-cols-2" : "grid-cols-2 md:grid-cols-4"
           }`}
         >
-          {MOCK_PRODUCTS.map((product) => (
+          {products.map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}
         </div>

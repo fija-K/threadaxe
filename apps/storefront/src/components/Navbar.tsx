@@ -47,6 +47,9 @@ export function Navbar() {
             <Link href="/shop" className="transition hover:text-[#F3F0E9]">
               SHOP
             </Link>
+            <Link href="/reels" className="transition hover:text-[#F3F0E9]">
+              REELS
+            </Link>
             <Link href="/custom-studio" className="transition hover:text-[#F3F0E9]">
               CUSTOM STICKER STUDIO
             </Link>
@@ -91,18 +94,25 @@ export function Navbar() {
               03 // MEN FIT
             </Link>
             <Link
+              href="/reels"
+              onClick={() => setMobileMenuOpen(false)}
+              className="py-3 text-[#F3F0E9]"
+            >
+              04 // PRODUCT REELS
+            </Link>
+            <Link
               href="/custom-studio"
               onClick={() => setMobileMenuOpen(false)}
               className="py-3 text-[#F3F0E9]"
             >
-              04 // CUSTOM CYBERSIGIL STUDIO
+              05 // CUSTOM CYBERSIGIL STUDIO
             </Link>
             <Link
               href="/b2b"
               onClick={() => setMobileMenuOpen(false)}
               className="py-3 text-[#D4D4D8]"
             >
-              05 // B2B BULK ORDERS
+              06 // B2B BULK ORDERS
             </Link>
           </div>
         </div>

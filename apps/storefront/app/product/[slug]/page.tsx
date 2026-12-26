@@ -10,13 +10,15 @@ import {
   type GarmentSize,
 } from "@/src/lib/catalog";
 import { GarmentPreview } from "@/src/components/GarmentGraphic";
+import { useProduct } from "@/src/hooks/use-catalog";
 import { useBagStore } from "@/src/store/bag-store";
 
 const SIZES: GarmentSize[] = ["S", "M", "L", "XL"];
 
 export default function ProductDetailPage() {
   const params = useParams<{ slug: string }>();
-  const product = getProductBySlug(params.slug) ?? MOCK_PRODUCTS[0];
+  const { data: fetchedProduct } = useProduct(params.slug);
+  const product = fetchedProduct ?? getProductBySlug(params.slug) ?? MOCK_PRODUCTS[0];
   const [view, setView] = useState<"front" | "back">("back");
   const [modelFit, setModelFit] = useState<"FEMALE" | "MALE">("FEMALE");
   const [selectedSize, setSelectedSize] = useState<GarmentSize>("M");

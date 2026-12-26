@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { Navbar } from "@/src/components/Navbar";
 import { BagDrawer } from "@/src/components/BagDrawer";
+import { QueryProvider } from "@/src/components/QueryProvider";
 
 export const metadata: Metadata = {
   title: "THREADAXE // Unisex Gothic Streetwear & Custom Cybersigil Prints",
@@ -15,9 +16,11 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark">
       <body className="min-h-screen bg-[#060708] text-[#F3F0E9] antialiased selection:bg-[#F3F0E9] selection:text-[#060708]">
-        <Navbar />
-        <main>{children}</main>
-        <BagDrawer />
+        <QueryProvider>
+          <Navbar />
+          <main>{children}</main>
+          <BagDrawer />
+        </QueryProvider>
       </body>
     </html>
   );

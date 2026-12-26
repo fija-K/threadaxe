@@ -7,13 +7,15 @@ import {
   type GenderFit,
 } from "@/src/lib/catalog";
 import { ProductCard } from "@/src/components/ProductCard";
+import { useProducts } from "@/src/hooks/use-catalog";
 
 export default function ShopPage() {
+  const { data: products = MOCK_PRODUCTS } = useProducts();
   const [genderFilter, setGenderFilter] = useState<"ALL" | GenderFit>("ALL");
   const [categoryFilter, setCategoryFilter] = useState<"ALL" | GarmentCategory>("ALL");
   const [gridCols, setGridCols] = useState<2 | 4>(4);
 
-  const filtered = MOCK_PRODUCTS.filter((p) => {
+  const filtered = products.filter((p) => {
     const matchGender = genderFilter === "ALL" || p.genderTags.includes(genderFilter);
     const matchCat = categoryFilter === "ALL" || p.category === categoryFilter;
     return matchGender && matchCat;

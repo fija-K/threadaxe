@@ -31,5 +31,6 @@ Initial lockfile resolved; real GitHub repo not configured. Catalogue/auth contr
 |---|---|---|---|---|---|
 | 2026-12-25 | FE-001 | Uncommitted starter | apps/storefront, apps/admin, packages/ui | Source created; install, typecheck, build, local shell/media smoke checks passed | Fija implements own UI |
 | 2026-12-25 | FE-001 | feature/fe-001-ui-foundation | packages/ui/src/index.ts, apps/storefront/app/**, apps/storefront/src/**, apps/admin/app/** | `pnpm brand:sync` + `pnpm check` (brand:check, 6/6 typecheck, 3/3 Next.js builds) PASSED | Review PR, connect to Ahaitsham's `/api/v1` routes when ready |
+| 2026-12-27 | FE-001 | feature/fe-001-ui-foundation | apps/storefront/src/lib/api-client.ts, apps/storefront/src/hooks/use-catalog.ts, apps/storefront/src/components/QueryProvider.tsx, apps/storefront/src/components/ProductReelsTheater.tsx, apps/storefront/app/reels/page.tsx | Added React Query API layer + COD-style Tactical Product Reels Theater; `pnpm check` PASSED | Merge PR into main/develop |
 
 Append a new row per session; record contract/handoff links and known bugs below. Never edit backend log.
