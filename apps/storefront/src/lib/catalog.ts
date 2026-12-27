@@ -45,6 +45,7 @@ export type StorefrontProduct = {
   stickerFinish: "MATTE DTF" | "CHROME FOIL";
   sigilId: CybersigilId;
   imageUrl: string;
+  gallery: string[];
   offerTags: OfferHashtag[];
   pricePaise: number;
   mrpPaise: number;
@@ -143,6 +144,12 @@ export const MOCK_PRODUCTS: StorefrontProduct[] = [
     stickerFinish: "CHROME FOIL",
     sigilId: "thorn-wings",
     imageUrl: "/images/products/men-tiger-knit.jpg",
+    gallery: [
+      "/images/products/men-tiger-knit.jpg",
+      "/images/posters/poster-4-male-tiger-hero.jpg",
+      "/images/posters/wardrobe-cutout-man-tiger.jpg",
+      "/images/posters/poster-10-combined-dark-mystery.jpg",
+    ],
     offerTags: ["BOGO", "THREAD10", "PREPAID5"],
     pricePaise: 149900,
     mrpPaise: 189900,
@@ -172,6 +179,10 @@ export const MOCK_PRODUCTS: StorefrontProduct[] = [
     stickerFinish: "MATTE DTF",
     sigilId: "chrome-sigil",
     imageUrl: "/images/products/men-bone-cross-knit.jpg",
+    gallery: [
+      "/images/products/men-bone-cross-knit.jpg",
+      "/images/posters/poster-5-wardrobe-guy.jpg",
+    ],
     offerTags: ["BOGO", "60OFF", "THREAD10"],
     pricePaise: 139900,
     mrpPaise: 169900,
@@ -201,6 +212,11 @@ export const MOCK_PRODUCTS: StorefrontProduct[] = [
     stickerFinish: "MATTE DTF",
     sigilId: "void-spire",
     imageUrl: "/images/products/men-skull-knit.jpg",
+    gallery: [
+      "/images/products/men-skull-knit.jpg",
+      "/images/posters/poster-6-male-skull-campaign.jpg",
+      "/images/posters/poster-11-combined-pink-mystery.jpg",
+    ],
     offerTags: ["BOGO", "THREAD10", "PREPAID5"],
     pricePaise: 149900,
     mrpPaise: 179900,
@@ -230,6 +246,7 @@ export const MOCK_PRODUCTS: StorefrontProduct[] = [
     stickerFinish: "MATTE DTF",
     sigilId: "cyber-arachnid",
     imageUrl: "/images/products/men-eyes-knit.jpg",
+    gallery: ["/images/products/men-eyes-knit.jpg"],
     offerTags: ["60OFF", "THREAD10", "PREPAID5"],
     pricePaise: 129900,
     mrpPaise: 159900,
@@ -259,6 +276,12 @@ export const MOCK_PRODUCTS: StorefrontProduct[] = [
     stickerFinish: "MATTE DTF",
     sigilId: "thorn-wings",
     imageUrl: "/images/products/women-skeleton-dress.jpg",
+    gallery: [
+      "/images/products/women-skeleton-dress.jpg",
+      "/images/posters/poster-7-pink-skeleton-dress.jpg",
+      "/images/posters/wardrobe-cutout-woman-skeleton.jpg",
+      "/images/posters/poster-10-combined-dark-mystery.jpg",
+    ],
     offerTags: ["60OFF", "THREAD10", "PREPAID5"],
     pricePaise: 119900,
     mrpPaise: 149900,
@@ -288,6 +311,12 @@ export const MOCK_PRODUCTS: StorefrontProduct[] = [
     stickerFinish: "MATTE DTF",
     sigilId: "razor-crown",
     imageUrl: "/images/products/women-studded-tee.jpg",
+    gallery: [
+      "/images/products/women-studded-tee.jpg",
+      "/images/posters/poster-8-pink-studded-skull-tee.jpg",
+      "/images/posters/poster-2-wardrobe-girl.jpg",
+      "/images/posters/poster-11-combined-pink-mystery.jpg",
+    ],
     offerTags: ["BOGO", "60OFF", "THREAD10"],
     pricePaise: 89900,
     mrpPaise: 119900,
@@ -317,6 +346,10 @@ export const MOCK_PRODUCTS: StorefrontProduct[] = [
     stickerFinish: "CHROME FOIL",
     sigilId: "axe-crest",
     imageUrl: "/images/products/women-swag-tee.jpg",
+    gallery: [
+      "/images/products/women-swag-tee.jpg",
+      "/images/posters/poster-9-crimson-swag-tee.jpg",
+    ],
     offerTags: ["BOGO", "60OFF", "PREPAID5"],
     pricePaise: 74900,
     mrpPaise: 99900,
@@ -346,6 +379,10 @@ export const MOCK_PRODUCTS: StorefrontProduct[] = [
     stickerFinish: "MATTE DTF",
     sigilId: "thorn-wings",
     imageUrl: "/images/posters/poster-1-snow-hero.jpg",
+    gallery: [
+      "/images/posters/poster-1-snow-hero.jpg",
+      "/images/posters/poster-3-campaign-zip.jpg",
+    ],
     offerTags: ["60OFF", "THREAD10", "PREPAID5"],
     pricePaise: 159900,
     mrpPaise: 199900,

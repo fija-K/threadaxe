@@ -3,13 +3,13 @@
 import { useState } from "react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { formatInrFromPaise } from "@threadaxe/ui";
 import {
   MOCK_PRODUCTS,
   getProductBySlug,
   type GarmentSize,
 } from "@/src/lib/catalog";
-import { GarmentPreview } from "@/src/components/GarmentGraphic";
 import { useProduct } from "@/src/hooks/use-catalog";
 import { useBagStore } from "@/src/store/bag-store";
 
@@ -19,12 +19,14 @@ export default function ProductDetailPage() {
   const params = useParams<{ slug: string }>();
   const { data: fetchedProduct } = useProduct(params.slug);
   const product = fetchedProduct ?? getProductBySlug(params.slug) ?? MOCK_PRODUCTS[0];
-  const [view, setView] = useState<"front" | "back">("back");
-  const [modelFit, setModelFit] = useState<"FEMALE" | "MALE">("FEMALE");
+
+  const gallery = product.gallery?.length ? product.gallery : [product.imageUrl];
+  const [activeImgIdx, setActiveImgIdx] = useState(0);
   const [selectedSize, setSelectedSize] = useState<GarmentSize>("M");
   const addItem = useBagStore((s) => s.addItem);
 
   const m = product.measurements[selectedSize];
+  const currentImg = gallery[activeImgIdx] ?? gallery[0];
 
   return (
     <div className="mx-auto max-w-[1440px] px-4 py-6 pb-24 sm:px-6 md:py-10">
@@ -36,74 +38,72 @@ export default function ProductDetailPage() {
       </div>
 
       <div className="grid gap-8 md:grid-cols-12">
-        {/* Left: Matte-Grey Gallery */}
+        {/* Left: Full Real Multi-Photo Gallery */}
         <div className="md:col-span-7">
-          <div className="relative aspect-[4/5] w-full border border-[#27272A] bg-[#2A2A2A]">
+          <div className="relative aspect-[4/5] w-full overflow-hidden border border-[#27272A] bg-[#141416]">
             <span className="pointer-events-none absolute left-3 top-3 z-10 h-4 w-4 border-l border-t border-[#F3F0E9]" />
             <span className="pointer-events-none absolute right-3 top-3 z-10 h-4 w-4 border-r border-t border-[#F3F0E9]" />
             <span className="pointer-events-none absolute bottom-3 left-3 z-10 h-4 w-4 border-b border-l border-[#F3F0E9]" />
             <span className="pointer-events-none absolute bottom-3 right-3 z-10 h-4 w-4 border-b border-r border-[#F3F0E9]" />
 
-            {/* Female / Male Fit Reference Tag */}
-            <div className="absolute left-4 top-4 z-10 flex border border-[#3F3F46] bg-[#060708]">
-              {(["FEMALE", "MALE"] as const).map((fit) => (
-                <button
-                  key={fit}
-                  type="button"
-                  onClick={() => setModelFit(fit)}
-                  className={`px-2.5 py-1 font-mono text-[10px] uppercase ${
-                    modelFit === fit
-                      ? "bg-[#F3F0E9] text-[#060708] font-bold"
-                      : "text-[#A1A1AA]"
-                  }`}
-                >
-                  {fit} FIT
-                </button>
-              ))}
-            </div>
+            <img
+              src={currentImg}
+              alt={`${product.title} view ${activeImgIdx + 1}`}
+              className="h-full w-full object-contain"
+            />
 
-            {view === "front" ? (
-              <img
-                src={product.imageUrl}
-                alt={product.title}
-                className="h-full w-full object-cover"
-              />
-            ) : (
-              <GarmentPreview
-                category={product.category === "DRESSES" || product.category === "KNITS" ? "TEES" : product.category}
-                sigilId={product.sigilId}
-                view={view}
-                tone={product.garmentTone}
-                chrome={product.stickerFinish === "CHROME FOIL"}
-              />
+            {gallery.length > 1 && (
+              <>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setActiveImgIdx((i) => (i - 1 + gallery.length) % gallery.length)
+                  }
+                  className="absolute left-3 top-1/2 z-10 -translate-y-1/2 border border-[#3F3F46] bg-black/75 p-2 text-white hover:border-white"
+                  aria-label="Previous image"
+                >
+                  <ChevronLeft className="h-4 w-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveImgIdx((i) => (i + 1) % gallery.length)}
+                  className="absolute right-3 top-1/2 z-10 -translate-y-1/2 border border-[#3F3F46] bg-black/75 p-2 text-white hover:border-white"
+                  aria-label="Next image"
+                >
+                  <ChevronRight className="h-4 w-4" />
+                </button>
+              </>
             )}
 
-            <div className="absolute bottom-4 left-4 z-10 bg-[#060708]/85 px-2.5 py-1 font-mono text-[10px] uppercase text-[#D4D4D8]">
-              {modelFit === "FEMALE"
-                ? "FEMALE REF: 5'6\" WEARING SIZE M (OVERSIZED)"
-                : "MALE REF: 5'11\" WEARING SIZE L (BOXY DROP)"}
+            <div className="absolute bottom-3 right-3 bg-black/80 px-2.5 py-1 font-mono text-[10px] uppercase text-[#F3F0E9]">
+              {activeImgIdx + 1} / {gallery.length}
             </div>
           </div>
 
-          <div className="mt-3 grid grid-cols-2 gap-3">
-            {(["front", "back"] as const).map((side) => (
+          {/* Clickable Thumbnail Strip of ALL Pictures */}
+          <div className="mt-3 grid grid-cols-4 gap-3">
+            {gallery.map((imgUrl, idx) => (
               <button
-                key={side}
+                key={`${imgUrl}_${idx}`}
                 type="button"
-                onClick={() => setView(side)}
-                className={`border py-2 font-mono text-xs uppercase tracking-widest ${
-                  view === side
-                    ? "border-[#F3F0E9] bg-[#F3F0E9] text-[#060708] font-bold"
-                    : "border-[#27272A] text-[#A1A1AA]"
+                onClick={() => setActiveImgIdx(idx)}
+                className={`aspect-[4/5] overflow-hidden border bg-[#141416] transition ${
+                  activeImgIdx === idx
+                    ? "border-[#F3F0E9]"
+                    : "border-[#27272A] opacity-70 hover:opacity-100"
                 }`}
               >
-                {side === "front" ? "01 // FRONT VIEW" : "02 // BACK CYBERSIGIL"}
+                <img
+                  src={imgUrl}
+                  alt={`${product.title} thumbnail ${idx + 1}`}
+                  className="h-full w-full object-cover object-top"
+                />
               </button>
             ))}
           </div>
         </div>
 
-        {/* Right: Specs & Size Selector */}
+        {/* Right: Specs, Offer Hashtags & Size Selector */}
         <div className="md:col-span-5">
           <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#A1A1AA]">
             {product.sku}
@@ -112,7 +112,7 @@ export default function ProductDetailPage() {
             {product.title}
           </h1>
 
-          <div className="mt-3 flex items-baseline gap-3">
+          <div className="mt-3 flex flex-wrap items-baseline gap-3">
             <span className="font-mono text-2xl font-bold text-[#F3F0E9]">
               {formatInrFromPaise(product.pricePaise)}
             </span>
@@ -124,6 +124,18 @@ export default function ProductDetailPage() {
                 {product.badge}
               </span>
             )}
+          </div>
+
+          <div className="mt-3 flex flex-wrap gap-1.5">
+            {product.offerTags.map((tag) => (
+              <Link
+                key={tag}
+                href={`/offers?tag=${tag}`}
+                className="border border-[#3F3F46] px-2 py-0.5 font-mono text-[10px] uppercase text-[#D4D4D8] hover:border-[#F3F0E9]"
+              >
+                #{tag}
+              </Link>
+            ))}
           </div>
 
           <p className="mt-4 text-sm leading-relaxed text-[#D4D4D8]">{product.description}</p>
