@@ -57,17 +57,6 @@ export function ProductCard({ product }: Props) {
           <p className="mt-0.5 font-mono text-[10px] uppercase tracking-wider text-[#71717A]">
             {product.gsm} GSM • {product.stickerFinish}
           </p>
-          <div className="mt-1.5 flex flex-wrap gap-1">
-            {product.offerTags.map((tag) => (
-              <Link
-                key={tag}
-                href={`/offers?tag=${tag}`}
-                className="border border-[#27272A] px-1.5 py-0.5 font-mono text-[9px] uppercase text-[#A1A1AA] hover:border-[#F3F0E9] hover:text-[#F3F0E9]"
-              >
-                #{tag}
-              </Link>
-            ))}
-          </div>
         </div>
 
         <button

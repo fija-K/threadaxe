@@ -6,12 +6,12 @@ import { MOCK_PRODUCTS, type OfferHashtag } from "@/src/lib/catalog";
 import { ProductCard } from "@/src/components/ProductCard";
 import { useProducts } from "@/src/hooks/use-catalog";
 
-const OFFER_TABS: { tag: "ALL" | OfferHashtag; label: string; desc: string }[] = [
-  { tag: "BOGO", label: "#BOGO", desc: "BUY 1 GET 1 FREE ON SELECTED TEES & KNITS" },
-  { tag: "60OFF", label: "#60OFF", desc: "UP TO 60% OFF SITEWIDE WINTER & MESH" },
-  { tag: "THREAD10", label: "#THREAD10", desc: "EXTRA 10% OFF WITH CODE THREAD10" },
-  { tag: "PREPAID5", label: "#PREPAID5", desc: "INSTANT 5% OFF ON PREPAID UPI ORDERS" },
-  { tag: "ALL", label: "#ALL_OFFERS", desc: "ALL ACTIVE DROP 01 DEALS" },
+const OFFER_GROUPS: { tag: "ALL" | OfferHashtag; label: string; desc: string }[] = [
+  { tag: "BOGO", label: "BUY 1 GET 1 FREE", desc: "BUY 1 GET 1 FREE ON SELECTED TEES & KNITS" },
+  { tag: "60OFF", label: "50% – 60% OFF", desc: "FLAT 50% TO 60% OFF WINTER & MESH DROPS" },
+  { tag: "THREAD10", label: "EXTRA 10% OFF", desc: "USE CODE THREAD10 AT CHECKOUT" },
+  { tag: "PREPAID5", label: "+5% PREPAID", desc: "INSTANT 5% OFF ON PREPAID UPI ORDERS" },
+  { tag: "ALL", label: "ALL OFFERS", desc: "ALL ACTIVE DROP 01 DEALS" },
 ];
 
 function OffersContent() {
@@ -26,7 +26,7 @@ function OffersContent() {
       : "BOGO"
   ) as "ALL" | OfferHashtag;
 
-  const activeMeta = OFFER_TABS.find((t) => t.tag === activeTag) ?? OFFER_TABS[0];
+  const activeMeta = OFFER_GROUPS.find((t) => t.tag === activeTag) ?? OFFER_GROUPS[0];
 
   const matchingProducts = products.filter(
     (p) => activeTag === "ALL" || p.offerTags.includes(activeTag)
@@ -46,9 +46,9 @@ function OffersContent() {
         </p>
       </div>
 
-      {/* Hashtag Filter Pills */}
+      {/* Offer Group Pills */}
       <div className="mt-6 flex flex-wrap gap-2 font-mono text-[11px] uppercase">
-        {OFFER_TABS.map((t) => (
+        {OFFER_GROUPS.map((t) => (
           <button
             key={t.tag}
             type="button"

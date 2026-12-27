@@ -130,7 +130,7 @@ export default function StorefrontHomePage() {
             className="group flex flex-col justify-between border border-[#27272A] bg-[#101010] p-6 transition hover:border-[#F3F0E9]"
           >
             <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#E86870]">
-              01 // #BOGO
+              01 // BUNDLE DEAL
             </span>
             <div className="my-5">
               <p className="font-display text-4xl font-black uppercase tracking-tight text-[#F3F0E9]">
@@ -141,7 +141,7 @@ export default function StorefrontHomePage() {
               </p>
             </div>
             <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#F3F0E9] group-hover:underline">
-              VIEW #BOGO -&gt;
+              SHOP BOGO -&gt;
             </span>
           </Link>
 
@@ -150,18 +150,18 @@ export default function StorefrontHomePage() {
             className="group flex flex-col justify-between border border-[#27272A] bg-[#101010] p-6 transition hover:border-[#F3F0E9]"
           >
             <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#E86870]">
-              02 // #60OFF
+              02 // SITEWIDE SALE
             </span>
             <div className="my-5">
               <p className="font-display text-4xl font-black uppercase tracking-tight text-[#F3F0E9]">
-                UP TO 60% OFF
+                50% – 60% OFF
               </p>
               <p className="mt-1 font-mono text-xs uppercase text-[#A1A1AA]">
                 WINTER DROP &amp; MESH DRESSES
               </p>
             </div>
             <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#F3F0E9] group-hover:underline">
-              VIEW #60OFF -&gt;
+              SHOP 50–60% OFF -&gt;
             </span>
           </Link>
 
@@ -170,7 +170,7 @@ export default function StorefrontHomePage() {
             className="group flex flex-col justify-between border border-[#27272A] bg-[#101010] p-6 transition hover:border-[#F3F0E9]"
           >
             <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#70C99C]">
-              03 // #THREAD10
+              03 // PROMO CODE
             </span>
             <div className="my-5">
               <p className="font-display text-4xl font-black uppercase tracking-tight text-[#F3F0E9]">
@@ -181,7 +181,7 @@ export default function StorefrontHomePage() {
               </p>
             </div>
             <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#F3F0E9] group-hover:underline">
-              VIEW #THREAD10 -&gt;
+              SHOP ELIGIBLE -&gt;
             </span>
           </Link>
 
@@ -190,7 +190,7 @@ export default function StorefrontHomePage() {
             className="group flex flex-col justify-between border border-[#27272A] bg-[#101010] p-6 transition hover:border-[#F3F0E9]"
           >
             <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#70C99C]">
-              04 // #PREPAID5
+              04 // PREPAID BONUS
             </span>
             <div className="my-5">
               <p className="font-display text-4xl font-black uppercase tracking-tight text-[#F3F0E9]">
@@ -201,7 +201,7 @@ export default function StorefrontHomePage() {
               </p>
             </div>
             <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#F3F0E9] group-hover:underline">
-              VIEW #PREPAID5 -&gt;
+              SHOP PREPAID -&gt;
             </span>
           </Link>
         </div>
