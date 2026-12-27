@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Menu, User, X } from "lucide-react";
+import { Heart, Menu, User, X } from "lucide-react";
 import { useBagStore } from "@/src/store/bag-store";
 import { useCommunityStore } from "@/src/store/community-store";
 import { ThemeToggleButton, useTheme } from "@/src/components/ThemeProvider";
@@ -65,7 +65,14 @@ export function Navbar() {
               />
             </Link>
 
-            <div className="hidden items-center gap-5 pl-4 font-mono text-[11px] uppercase tracking-[0.16em] text-[#D4D4D8] lg:flex">
+            <div className="hidden items-center gap-4 pl-4 font-mono text-[11px] uppercase tracking-[0.16em] text-[#D4D4D8] lg:flex">
+              <Link href="/#men-section" className="font-bold text-[#F3F0E9] hover:underline">
+                MEN
+              </Link>
+              <Link href="/#women-section" className="font-bold text-[#F3F0E9] hover:underline">
+                WOMEN
+              </Link>
+              <span className="text-[#3F3F46]">|</span>
               <Link href="/shop" className="hover:text-[#F3F0E9]">
                 NEW
               </Link>
@@ -84,8 +91,15 @@ export function Navbar() {
             </div>
           </div>
 
-          {/* Right: Sign In, Theme, Bag */}
+          {/* Right: Wishlist, Sign In, Theme, Bag */}
           <div className="flex items-center gap-2 sm:gap-3">
+            <Link
+              href="/shop"
+              className="hidden items-center gap-1 border border-[#3F3F46] px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#F3F0E9] hover:border-[#F3F0E9] sm:flex"
+              aria-label="Wishlist"
+            >
+              <Heart className="h-3.5 w-3.5" />
+            </Link>
             <button
               type="button"
               onClick={() => setSignInOpen(true)}
