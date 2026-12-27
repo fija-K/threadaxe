@@ -65,7 +65,7 @@ export function Navbar() {
               />
             </Link>
 
-            <div className="hidden items-center gap-4 pl-4 font-mono text-[11px] uppercase tracking-[0.16em] text-[#D4D4D8] lg:flex">
+            <div className="hidden items-center gap-5 pl-4 font-mono text-[11px] uppercase tracking-[0.16em] text-[#D4D4D8] lg:flex">
               <Link href="/men" className="font-bold text-[#F3F0E9] hover:underline">
                 MEN
               </Link>
@@ -73,20 +73,11 @@ export function Navbar() {
                 WOMEN
               </Link>
               <span className="text-[#3F3F46]">|</span>
-              <Link href="/shop" className="hover:text-[#F3F0E9]">
-                NEW
-              </Link>
               <Link href="/men" className="hover:text-[#F3F0E9]">
                 MOST WANTED
               </Link>
               <Link href="/reels" className="hover:text-[#F3F0E9]">
                 REELS
-              </Link>
-              <Link href="/custom-studio" className="hover:text-[#F3F0E9]">
-                CUSTOM STUDIO
-              </Link>
-              <Link href="/b2b" className="hover:text-[#F3F0E9]">
-                B2B
               </Link>
             </div>
           </div>
@@ -125,20 +116,17 @@ export function Navbar() {
         {mobileMenuOpen && (
           <div className="border-t border-[#27272A] bg-[#060708] px-4 py-4 md:hidden">
             <div className="flex flex-col divide-y divide-[#27272A] font-mono text-xs uppercase tracking-[0.18em]">
-              <Link href="/shop" onClick={() => setMobileMenuOpen(false)} className="py-3 text-[#F3F0E9]">
-                01 // NEW &amp; SHOP ALL
+              <Link href="/men" onClick={() => setMobileMenuOpen(false)} className="py-3 text-[#F3F0E9]">
+                01 // MEN
               </Link>
-              <Link href="/#wardrobe" onClick={() => setMobileMenuOpen(false)} className="py-3 text-[#D4D4D8]">
-                02 // MOST WANTED WARDROBE
+              <Link href="/women" onClick={() => setMobileMenuOpen(false)} className="py-3 text-[#F3F0E9]">
+                02 // WOMEN
+              </Link>
+              <Link href="/men" onClick={() => setMobileMenuOpen(false)} className="py-3 text-[#D4D4D8]">
+                03 // MOST WANTED
               </Link>
               <Link href="/reels" onClick={() => setMobileMenuOpen(false)} className="py-3 text-[#F3F0E9]">
-                03 // PRODUCT REELS
-              </Link>
-              <Link href="/custom-studio" onClick={() => setMobileMenuOpen(false)} className="py-3 text-[#F3F0E9]">
-                04 // CUSTOM CYBERSIGIL STUDIO
-              </Link>
-              <Link href="/b2b" onClick={() => setMobileMenuOpen(false)} className="py-3 text-[#D4D4D8]">
-                05 // B2B BULK ORDERS
+                04 // REELS
               </Link>
             </div>
           </div>
