@@ -4,6 +4,7 @@ import { Navbar } from "@/src/components/Navbar";
 import { BagDrawer } from "@/src/components/BagDrawer";
 import { QueryProvider } from "@/src/components/QueryProvider";
 import { ThemeProvider } from "@/src/components/ThemeProvider";
+import { MobileBottomNav } from "@/src/components/MobileBottomNav";
 
 export const metadata: Metadata = {
   title: "THREADAXE // Unisex Gothic Streetwear & Custom Cybersigil Prints",
@@ -20,7 +21,8 @@ export default function RootLayout({
         <ThemeProvider>
           <QueryProvider>
             <Navbar />
-            <main>{children}</main>
+            <main className="pb-16 md:pb-0">{children}</main>
+            <MobileBottomNav />
             <BagDrawer />
           </QueryProvider>
         </ThemeProvider>

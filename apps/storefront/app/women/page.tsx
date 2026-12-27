@@ -28,7 +28,7 @@ export default function WomenPage() {
   return (
     <div className="pb-16">
       {/* ================= 1. TOP CAMPAIGN WITH OFFER (SNOW HOODIE) ================= */}
-      <section className="relative aspect-video max-h-[780px] w-full overflow-hidden border-b border-[#27272A] bg-black">
+      <section className="relative min-h-[380px] w-full overflow-hidden border-b border-[#27272A] bg-black sm:aspect-video sm:max-h-[780px]">
         <img
           src="/images/posters/poster-1-snow-hero.jpg"
           alt="Women Collection Offer"
@@ -133,7 +133,7 @@ export default function WomenPage() {
       <section className="mx-auto max-w-[1440px] px-4 pt-10 sm:px-6">
         <Link
           href="/product/xray-skeleton-mesh-dress"
-          className="group relative block aspect-video max-h-[720px] w-full overflow-hidden border border-[#27272A] bg-black"
+          className="group relative block min-h-[340px] w-full overflow-hidden border border-[#27272A] bg-black sm:aspect-video sm:max-h-[720px]"
         >
           <img
             src="/images/posters/poster-7-pink-skeleton-dress.jpg"

@@ -36,7 +36,7 @@ export default function StorefrontHomePage() {
   return (
     <div className="pb-16">
       {/* ================= 1. FULL-BLEED CAMPAIGN HERO ================= */}
-      <section className="relative h-[84vh] min-h-[560px] max-h-[860px] w-full overflow-hidden border-b border-[#27272A] bg-black">
+      <section className="relative h-[68vh] min-h-[460px] max-h-[860px] w-full overflow-hidden border-b border-[#27272A] bg-black sm:h-[82vh]">
         <Image
           src={activeHero.img}
           alt={activeHero.headline}
