@@ -111,7 +111,7 @@ export const WARDROBE_CATEGORIES: WardrobeCutoutCategory[] = [
     key: "BABY_TEES",
     label: "BABY TEES",
     gender: "WOMEN",
-    cutoutImage: "/images/posters/poster-9-crimson-swag-tee.jpg",
+    cutoutImage: "/images/products/women-swag-tee.jpg",
     altCutoutImage: "/images/posters/poster-1-snow-hero.jpg",
     subtitle: "CROPPED // STAR PRINT",
   },
