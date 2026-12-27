@@ -19,6 +19,7 @@ export type BagItem = {
 
 type BagState = {
   items: BagItem[];
+  wishlistIds: string[];
   isOpen: boolean;
   couponCode: string;
   prepaidSelected: boolean;
@@ -27,6 +28,7 @@ type BagState = {
   addItem: (item: Omit<BagItem, "qty">) => void;
   updateQty: (key: string, delta: number) => void;
   removeItem: (key: string) => void;
+  toggleWishlist: (productId: string) => void;
   setCouponCode: (code: string) => void;
   setPrepaidSelected: (prepaid: boolean) => void;
   clearBag: () => void;
@@ -36,6 +38,7 @@ export const useBagStore = create<BagState>()(
   persist(
     (set) => ({
       items: [],
+      wishlistIds: [],
       isOpen: false,
       couponCode: "",
       prepaidSelected: true,
@@ -46,14 +49,12 @@ export const useBagStore = create<BagState>()(
           const existing = state.items.find((i) => i.key === incoming.key);
           if (existing) {
             return {
-              isOpen: true,
               items: state.items.map((i) =>
                 i.key === incoming.key ? { ...i, qty: i.qty + 1 } : i
               ),
             };
           }
           return {
-            isOpen: true,
             items: [...state.items, { ...incoming, qty: 1 }],
           };
         }),
@@ -67,6 +68,12 @@ export const useBagStore = create<BagState>()(
         set((state) => ({
           items: state.items.filter((i) => i.key !== key),
         })),
+      toggleWishlist: (productId) =>
+        set((state) => ({
+          wishlistIds: state.wishlistIds.includes(productId)
+            ? state.wishlistIds.filter((id) => id !== productId)
+            : [...state.wishlistIds, productId],
+        })),
       setCouponCode: (couponCode) =>
         set({ couponCode: couponCode.trim().toUpperCase() }),
       setPrepaidSelected: (prepaidSelected) => set({ prepaidSelected }),
@@ -76,6 +83,7 @@ export const useBagStore = create<BagState>()(
       name: "threadaxe_bag_v1",
       partialize: (state) => ({
         items: state.items,
+        wishlistIds: state.wishlistIds,
         couponCode: state.couponCode,
         prepaidSelected: state.prepaidSelected,
       }),

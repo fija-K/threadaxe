@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, Heart } from "lucide-react";
 import { formatInrFromPaise } from "@threadaxe/ui";
 import {
   MOCK_PRODUCTS,
@@ -23,7 +23,9 @@ export default function ProductDetailPage() {
   const gallery = product.gallery?.length ? product.gallery : [product.imageUrl];
   const [activeImgIdx, setActiveImgIdx] = useState(0);
   const [selectedSize, setSelectedSize] = useState<GarmentSize>("M");
-  const addItem = useBagStore((s) => s.addItem);
+  const [justAdded, setJustAdded] = useState(false);
+  const { addItem, wishlistIds, toggleWishlist } = useBagStore();
+  const isWishlisted = wishlistIds.includes(product.id);
 
   const m = product.measurements[selectedSize];
   const currentImg = gallery[activeImgIdx] ?? gallery[0];
@@ -192,23 +194,45 @@ export default function ProductDetailPage() {
             </div>
           </div>
 
-          <button
-            type="button"
-            onClick={() =>
-              addItem({
-                key: `${product.id}_${selectedSize}`,
-                productId: product.id,
-                slug: product.slug,
-                title: product.title,
-                sku: product.sku,
-                size: selectedSize,
-                unitPricePaise: product.pricePaise,
-              })
-            }
-            className="mt-6 hidden w-full bg-[#F3F0E9] py-4 font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#060708] transition hover:bg-white md:block"
-          >
-            ADD TO BAG [ ] — {formatInrFromPaise(product.pricePaise)}
-          </button>
+          <div className="mt-6 hidden gap-3 md:flex">
+            <button
+              type="button"
+              onClick={() => {
+                addItem({
+                  key: `${product.id}_${selectedSize}`,
+                  productId: product.id,
+                  slug: product.slug,
+                  title: product.title,
+                  sku: product.sku,
+                  size: selectedSize,
+                  unitPricePaise: product.pricePaise,
+                });
+                setJustAdded(true);
+                setTimeout(() => setJustAdded(false), 1400);
+              }}
+              className={`flex-1 py-4 font-mono text-xs font-bold uppercase tracking-[0.2em] transition ${
+                justAdded
+                  ? "bg-[#70C99C] text-[#060708]"
+                  : "bg-[#F3F0E9] text-[#060708] hover:bg-white"
+              }`}
+            >
+              {justAdded
+                ? "ADDED TO BAG ✓"
+                : `ADD TO BAG [ ] — ${formatInrFromPaise(product.pricePaise)}`}
+            </button>
+            <button
+              type="button"
+              onClick={() => toggleWishlist(product.id)}
+              className="flex w-14 items-center justify-center border border-[#3F3F46] hover:border-[#F3F0E9]"
+              aria-label="Toggle wishlist"
+            >
+              <Heart
+                className={`h-5 w-5 ${
+                  isWishlisted ? "fill-[#E86870] text-[#E86870]" : "text-[#F3F0E9]"
+                }`}
+              />
+            </button>
+          </div>
 
           <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.16em] text-[#A1A1AA]">
             USE CODE: THREAD10 FOR 10% OFF • EXTRA 5% OFF ON PREPAID UPI

@@ -1,6 +1,8 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
+import { Heart } from "lucide-react";
 import { formatInrFromPaise } from "@threadaxe/ui";
 import type { StorefrontProduct } from "@/src/lib/catalog";
 import { useBagStore } from "@/src/store/bag-store";
@@ -10,8 +12,24 @@ type Props = {
 };
 
 export function ProductCard({ product }: Props) {
-  const addItem = useBagStore((s) => s.addItem);
+  const { addItem, wishlistIds, toggleWishlist } = useBagStore();
+  const [justAdded, setJustAdded] = useState(false);
   const m = product.measurements.M;
+  const isWishlisted = wishlistIds.includes(product.id);
+
+  function handleQuickAdd() {
+    addItem({
+      key: `${product.id}_M`,
+      productId: product.id,
+      slug: product.slug,
+      title: product.title,
+      sku: product.sku,
+      size: "M",
+      unitPricePaise: product.pricePaise,
+    });
+    setJustAdded(true);
+    setTimeout(() => setJustAdded(false), 1400);
+  }
 
   return (
     <article className="group flex flex-col border border-[#27272A] bg-[#060708]">
@@ -27,6 +45,16 @@ export function ProductCard({ product }: Props) {
             {product.badge}
           </span>
         )}
+
+        {/* Wishlist Heart Toggle */}
+        <button
+          type="button"
+          onClick={() => toggleWishlist(product.id)}
+          className="absolute right-3 top-3 z-10 flex h-8 w-8 items-center justify-center border border-[#3F3F46] bg-[#060708]/80 text-[#F3F0E9] transition hover:border-[#F3F0E9]"
+          aria-label={isWishlisted ? `Remove ${product.title} from wishlist` : `Add ${product.title} to wishlist`}
+        >
+          <Heart className={`h-4 w-4 ${isWishlisted ? "fill-[#E86870] text-[#E86870]" : ""}`} />
+        </button>
 
         <Link href={`/product/${product.slug}`} className="block h-full w-full">
           <img
@@ -61,20 +89,14 @@ export function ProductCard({ product }: Props) {
 
         <button
           type="button"
-          onClick={() =>
-            addItem({
-              key: `${product.id}_M`,
-              productId: product.id,
-              slug: product.slug,
-              title: product.title,
-              sku: product.sku,
-              size: "M",
-              unitPricePaise: product.pricePaise,
-            })
-          }
-          className="mt-3 w-full border border-[#3F3F46] bg-[#060708] py-2 font-mono text-[11px] uppercase tracking-[0.16em] text-[#F3F0E9] transition hover:border-[#F3F0E9] hover:bg-[#F3F0E9] hover:text-[#060708]"
+          onClick={handleQuickAdd}
+          className={`mt-3 w-full border py-2 font-mono text-[11px] uppercase tracking-[0.16em] transition ${
+            justAdded
+              ? "border-[#70C99C] bg-[#70C99C] font-bold text-[#060708]"
+              : "border-[#3F3F46] bg-[#060708] text-[#F3F0E9] hover:border-[#F3F0E9] hover:bg-[#F3F0E9] hover:text-[#060708]"
+          }`}
         >
-          QUICK ADD [M]
+          {justAdded ? "ADDED TO BAG ✓" : "QUICK ADD [M]"}
         </button>
       </div>
     </article>

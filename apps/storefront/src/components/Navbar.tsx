@@ -13,10 +13,11 @@ export function Navbar() {
   const [signInOpen, setSignInOpen] = useState(false);
   const [secondsLeft, setSecondsLeft] = useState(2 * 3600 + 54 * 60 + 13);
 
-  const { items, openBag } = useBagStore();
+  const { items, wishlistIds, openBag } = useBagStore();
   const user = useCommunityStore((s) => s.user);
   const { theme } = useTheme();
   const totalCount = items.reduce((sum, i) => sum + i.qty, 0);
+  const wishlistCount = wishlistIds.length;
 
   useEffect(() => {
     const id = setInterval(() => {
@@ -85,11 +86,12 @@ export function Navbar() {
           {/* Right: Wishlist, Sign In, Theme, Bag */}
           <div className="flex items-center gap-2 sm:gap-3">
             <Link
-              href="/shop"
-              className="hidden items-center gap-1 border border-[#3F3F46] px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#F3F0E9] hover:border-[#F3F0E9] sm:flex"
+              href="/wishlist"
+              className="flex items-center gap-1 border border-[#3F3F46] px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#F3F0E9] hover:border-[#F3F0E9]"
               aria-label="Wishlist"
             >
-              <Heart className="h-3.5 w-3.5" />
+              <Heart className={`h-3.5 w-3.5 ${wishlistCount > 0 ? "fill-[#E86870] text-[#E86870]" : ""}`} />
+              {wishlistCount > 0 && <span>[{wishlistCount}]</span>}
             </Link>
             <button
               type="button"
