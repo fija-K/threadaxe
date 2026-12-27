@@ -34,7 +34,7 @@ export function Navbar() {
     <>
       <header className="sticky top-0 z-40 border-b border-[#27272A] bg-[#060708]">
         {/* Dolls Kill–Style Live Countdown + Promo Ticker */}
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#27272A] bg-[#F3F0E9] px-4 py-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#060708]">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#27272A] bg-[#F3F0E9] px-3 py-1.5 font-mono text-[9px] font-bold uppercase tracking-[0.14em] text-[#060708] sm:px-4 sm:text-[10px] sm:tracking-[0.18em]">
           <span>ENDS IN 00:{hrs}:{mins}:{secs}</span>
           <span className="hidden sm:inline">
             EXTRA 20% OFF W/ CODE: THREAD10 // PREPAID +5% OFF
@@ -42,19 +42,19 @@ export function Navbar() {
           <span>50% | 40% | 30% OFF</span>
         </div>
 
-        <div className="mx-auto flex h-14 max-w-[1440px] items-center justify-between px-4 sm:px-6">
+        <div className="mx-auto flex h-14 max-w-[1440px] items-center justify-between gap-2 px-3 sm:px-6">
           {/* Left: Mobile Menu Button + Brand */}
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-2.5 sm:gap-4">
             <button
               type="button"
               onClick={() => setMobileMenuOpen((v) => !v)}
-              className="flex h-8 w-8 items-center justify-center border border-[#27272A] text-[#F3F0E9] md:hidden"
+              className="flex h-8 w-8 shrink-0 items-center justify-center border border-[#27272A] text-[#F3F0E9] md:hidden"
               aria-label="Toggle navigation menu"
             >
               {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
             </button>
 
-            <Link href="/" className="flex items-center gap-3">
+            <Link href="/" className="flex shrink-0 items-center gap-3">
               <img
                 src={
                   theme === "light"
@@ -62,7 +62,7 @@ export function Navbar() {
                     : "/brand/logos/threadaxe-wordmark-white.svg"
                 }
                 alt="ThreadAxe"
-                className="h-5 w-auto"
+                className="h-4 w-auto sm:h-5"
               />
             </Link>
 

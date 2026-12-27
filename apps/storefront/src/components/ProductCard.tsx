@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { Heart } from "lucide-react";
 import { formatInrFromPaise } from "@threadaxe/ui";
 import type { StorefrontProduct } from "@/src/lib/catalog";
@@ -56,11 +57,13 @@ export function ProductCard({ product }: Props) {
           <Heart className={`h-4 w-4 ${isWishlisted ? "fill-[#E86870] text-[#E86870]" : ""}`} />
         </button>
 
-        <Link href={`/product/${product.slug}`} className="block h-full w-full">
-          <img
+        <Link href={`/product/${product.slug}`} className="relative block h-full w-full">
+          <Image
             src={product.imageUrl}
             alt={product.title}
-            className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-105"
+            fill
+            sizes="(max-width: 768px) 50vw, 25vw"
+            className="object-cover object-top transition duration-500 group-hover:scale-105"
           />
         </Link>
       </div>

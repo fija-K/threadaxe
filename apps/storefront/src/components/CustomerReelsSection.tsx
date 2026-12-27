@@ -2,6 +2,7 @@
 
 import { useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { ChevronLeft, ChevronRight, Play, Plus, Volume2, VolumeX, X } from "lucide-react";
 import { MOCK_PRODUCTS } from "@/src/lib/catalog";
 import { useCommunityStore } from "@/src/store/community-store";
@@ -106,25 +107,27 @@ export function CustomerReelsSection() {
               className="group relative w-[240px] shrink-0 overflow-hidden border border-[#27272A] bg-[#101010] sm:w-[270px]"
               style={{ aspectRatio: "9 / 15" }}
             >
-              <img
+              <Image
                 src={reel.mediaUrl}
                 alt={reel.productTitle}
-                className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-105"
+                fill
+                sizes="(max-width: 640px) 240px, 270px"
+                className="object-cover object-top transition duration-500 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent" />
 
               {/* Top Handle */}
-              <div className="absolute left-3 top-3 bg-black/70 px-2 py-0.5 font-mono text-[10px] uppercase text-[#F3F0E9]">
+              <div className="absolute left-3 top-3 bg-black/75 px-2 py-0.5 font-mono text-[10px] uppercase text-white">
                 {reel.handle}
               </div>
 
               {/* Center Play Badge */}
               <Link
                 href={`/product/${reel.productSlug}`}
-                className="absolute left-1/2 top-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/85 text-[#060708] transition group-hover:scale-110"
+                className="absolute left-1/2 top-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-black transition group-hover:scale-110"
                 aria-label={`Shop ${reel.productTitle}`}
               >
-                <Play className="ml-0.5 h-5 w-5 fill-current" />
+                <Play className="ml-0.5 h-5 w-5 fill-black text-black" />
               </Link>
 
               {/* Bottom Product + Mute */}
