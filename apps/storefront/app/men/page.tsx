@@ -27,25 +27,30 @@ export default function MenPage() {
 
   return (
     <div className="pb-16">
-      {/* ================= 1. TOP CAMPAIGN WITH OFFER ================= */}
-      <section className="relative h-[72vh] min-h-[480px] max-h-[780px] w-full overflow-hidden border-b border-[#27272A] bg-black">
-        <img
-          src="/images/posters/poster-4-male-tiger-hero.jpg"
-          alt="Men Collection Offer"
-          className="mx-auto h-full w-full max-w-[1600px] object-cover object-top"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-black/30" />
-
-        <div className="absolute inset-x-0 bottom-10 mx-auto max-w-[1440px] px-4 sm:px-6">
-          <span className="inline-block bg-[#F3F0E9] px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#060708]">
-            BUY 1 GET 1 FREE // UP TO 60% OFF
-          </span>
-          <h1 className="mt-3 font-display text-4xl font-black uppercase tracking-tight text-white sm:text-6xl">
-            MEN // DARK KNITS &amp; DROP TEES
-          </h1>
-          <p className="mt-2 font-mono text-xs uppercase tracking-[0.18em] text-[#D4D4D8]">
-            USE CODE: THREAD10 FOR EXTRA 10% OFF • SELECT A WARDROBE PIECE BELOW
-          </p>
+      {/* ================= 1. TOP CAMPAIGN WITH OFFER (UNCROPPED 3:4 SPLIT) ================= */}
+      <section className="border-b border-[#27272A] bg-black">
+        <div className="mx-auto grid max-w-[1440px] items-center md:grid-cols-12">
+          <div className="flex justify-center bg-black md:col-span-6">
+            <img
+              src="/images/posters/poster-4-male-tiger-hero.jpg"
+              alt="Men Collection Offer"
+              className="max-h-[700px] w-auto object-contain"
+            />
+          </div>
+          <div className="p-6 sm:p-10 md:col-span-6">
+            <Link
+              href="/offers?tag=BOGO"
+              className="inline-block bg-[#F3F0E9] px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#060708]"
+            >
+              #BOGO // BUY 1 GET 1 FREE
+            </Link>
+            <h1 className="mt-4 font-display text-4xl font-black uppercase tracking-tight text-white sm:text-6xl">
+              MEN // DARK KNITS &amp; DROP TEES
+            </h1>
+            <p className="mt-3 font-mono text-xs uppercase tracking-[0.18em] text-[#D4D4D8]">
+              UP TO 60% OFF • USE CODE: THREAD10 • SELECT A WARDROBE PIECE BELOW
+            </p>
+          </div>
         </div>
       </section>
 
@@ -126,30 +131,32 @@ export default function MenPage() {
         </section>
       )}
 
-      {/* ================= 4. SECOND CLOSING CAMPAIGN ================= */}
+      {/* ================= 4. SECOND CLOSING CAMPAIGN (UNCROPPED) ================= */}
       <section className="mx-auto max-w-[1440px] px-4 pt-10 sm:px-6">
         <Link
           href="/product/feverstar-skull-helmet-knit"
-          className="group relative block h-[65vh] min-h-[420px] max-h-[680px] w-full overflow-hidden border border-[#27272A] bg-black"
+          className="group grid items-center overflow-hidden border border-[#27272A] bg-black md:grid-cols-12"
         >
-          <img
-            src="/images/posters/poster-6-male-skull-campaign.jpg"
-            alt="Skull Helmet Knit Campaign"
-            className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-[1.02]"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent" />
-          <div className="absolute bottom-6 left-6 right-6 flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#F3F0E9]">
-                360 GSM RIBBED // RAW FRAYED HEM
-              </p>
-              <h3 className="mt-1 font-display text-3xl font-black uppercase text-white sm:text-4xl">
-                SKULL HELMET KNIT
-              </h3>
-            </div>
-            <span className="bg-white px-5 py-2.5 font-mono text-xs font-bold uppercase tracking-[0.16em] text-black">
+          <div className="p-6 sm:p-10 md:col-span-6">
+            <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#E86870]">
+              360 GSM RIBBED // RAW FRAYED HEM
+            </p>
+            <h3 className="mt-2 font-display text-3xl font-black uppercase text-white sm:text-5xl">
+              SKULL HELMET KNIT
+            </h3>
+            <p className="mt-3 font-mono text-xs uppercase tracking-[0.16em] text-[#A1A1AA]">
+              ELIGIBLE FOR #BOGO &amp; #THREAD10
+            </p>
+            <span className="mt-6 inline-block bg-white px-5 py-2.5 font-mono text-xs font-bold uppercase tracking-[0.16em] text-black">
               SHOP NOW -&gt;
             </span>
+          </div>
+          <div className="flex justify-center bg-black md:col-span-6">
+            <img
+              src="/images/posters/poster-6-male-skull-campaign.jpg"
+              alt="Skull Helmet Knit Campaign"
+              className="max-h-[640px] w-auto object-contain transition duration-500 group-hover:scale-[1.02]"
+            />
           </div>
         </Link>
       </section>

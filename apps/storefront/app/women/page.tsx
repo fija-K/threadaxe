@@ -27,21 +27,24 @@ export default function WomenPage() {
 
   return (
     <div className="pb-16">
-      {/* ================= 1. TOP CAMPAIGN WITH OFFER ================= */}
+      {/* ================= 1. TOP CAMPAIGN WITH OFFER (SNOW HOODIE) ================= */}
       <section className="relative aspect-video max-h-[780px] w-full overflow-hidden border-b border-[#27272A] bg-black">
         <img
-          src="/images/posters/poster-7-pink-skeleton-dress.jpg"
+          src="/images/posters/poster-1-snow-hero.jpg"
           alt="Women Collection Offer"
           className="h-full w-full object-cover object-top"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-black/25" />
 
         <div className="absolute inset-x-0 bottom-10 mx-auto max-w-[1440px] px-4 sm:px-6">
-          <span className="inline-block bg-[#F3F0E9] px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#060708]">
-            UP TO 60% OFF // BUY 1 GET 1 FREE
-          </span>
+          <Link
+            href="/offers?tag=60OFF"
+            className="inline-block bg-[#F3F0E9] px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#060708]"
+          >
+            #60OFF // UP TO 60% OFF • #BOGO
+          </Link>
           <h1 className="mt-3 font-display text-4xl font-black uppercase tracking-tight text-white sm:text-6xl">
-            WOMEN // NIGHT FLASH &amp; MESH
+            WOMEN // WINTER CYBERSIGIL
           </h1>
           <p className="mt-2 font-mono text-xs uppercase tracking-[0.18em] text-[#D4D4D8]">
             EXTRA 10% OFF CODE: THREAD10 • CLICK ANY WARDROBE PIECE BELOW
@@ -126,29 +129,29 @@ export default function WomenPage() {
         </section>
       )}
 
-      {/* ================= 4. SECOND CLOSING CAMPAIGN (SNOW HOODIE) ================= */}
+      {/* ================= 4. SECOND CLOSING CAMPAIGN (PINK SKELETON DRESS) ================= */}
       <section className="mx-auto max-w-[1440px] px-4 pt-10 sm:px-6">
         <Link
-          href="/product/cybersigil-winter-hoodie-08"
+          href="/product/xray-skeleton-mesh-dress"
           className="group relative block aspect-video max-h-[720px] w-full overflow-hidden border border-[#27272A] bg-black"
         >
           <img
-            src="/images/posters/poster-1-snow-hero.jpg"
-            alt="Winter Cybersigil Hoodie"
+            src="/images/posters/poster-7-pink-skeleton-dress.jpg"
+            alt="X-Ray Skeleton Mesh Dress"
             className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-[1.02]"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent" />
           <div className="absolute bottom-6 left-6 right-6 flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#F3F0E9]">
-                380 GSM WINTER FLEECE // MATTE DTF
+                NIGHT FLASH // SHEER MESH
               </p>
               <h3 className="mt-1 font-display text-3xl font-black uppercase text-white sm:text-4xl">
-                CYBERSIGIL OVERSIZED HOODIE
+                X-RAY SKELETON DRESS
               </h3>
             </div>
             <span className="bg-white px-5 py-2.5 font-mono text-xs font-bold uppercase tracking-[0.16em] text-black">
-              SHOP HOODIE -&gt;
+              SHOP DRESS -&gt;
             </span>
           </div>
         </Link>

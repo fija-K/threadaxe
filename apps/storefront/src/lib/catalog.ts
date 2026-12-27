@@ -3,6 +3,7 @@ import type { CybersigilId } from "./cybersigil-art";
 export type GarmentSize = "S" | "M" | "L" | "XL";
 export type GenderFit = "UNISEX" | "WOMEN" | "MEN";
 export type GarmentCategory = "TEES" | "HOODIES" | "KNITS" | "DRESSES";
+export type OfferHashtag = "BOGO" | "60OFF" | "THREAD10" | "PREPAID5";
 export type WardrobeCategoryKey =
   | "ALL"
   | "DISTRESSED_KNITS"
@@ -44,6 +45,7 @@ export type StorefrontProduct = {
   stickerFinish: "MATTE DTF" | "CHROME FOIL";
   sigilId: CybersigilId;
   imageUrl: string;
+  offerTags: OfferHashtag[];
   pricePaise: number;
   mrpPaise: number;
   badge?: string;
@@ -141,6 +143,7 @@ export const MOCK_PRODUCTS: StorefrontProduct[] = [
     stickerFinish: "CHROME FOIL",
     sigilId: "thorn-wings",
     imageUrl: "/images/products/men-tiger-knit.jpg",
+    offerTags: ["BOGO", "THREAD10", "PREPAID5"],
     pricePaise: 149900,
     mrpPaise: 189900,
     badge: "MOST WANTED",
@@ -169,6 +172,7 @@ export const MOCK_PRODUCTS: StorefrontProduct[] = [
     stickerFinish: "MATTE DTF",
     sigilId: "chrome-sigil",
     imageUrl: "/images/products/men-bone-cross-knit.jpg",
+    offerTags: ["BOGO", "60OFF", "THREAD10"],
     pricePaise: 139900,
     mrpPaise: 169900,
     badge: "SAVE 18%",
@@ -197,6 +201,7 @@ export const MOCK_PRODUCTS: StorefrontProduct[] = [
     stickerFinish: "MATTE DTF",
     sigilId: "void-spire",
     imageUrl: "/images/products/men-skull-knit.jpg",
+    offerTags: ["BOGO", "THREAD10", "PREPAID5"],
     pricePaise: 149900,
     mrpPaise: 179900,
     badge: "DROP 01",
@@ -225,6 +230,7 @@ export const MOCK_PRODUCTS: StorefrontProduct[] = [
     stickerFinish: "MATTE DTF",
     sigilId: "cyber-arachnid",
     imageUrl: "/images/products/men-eyes-knit.jpg",
+    offerTags: ["60OFF", "THREAD10", "PREPAID5"],
     pricePaise: 129900,
     mrpPaise: 159900,
     badge: "UNISEX",
@@ -253,6 +259,7 @@ export const MOCK_PRODUCTS: StorefrontProduct[] = [
     stickerFinish: "MATTE DTF",
     sigilId: "thorn-wings",
     imageUrl: "/images/products/women-skeleton-dress.jpg",
+    offerTags: ["60OFF", "THREAD10", "PREPAID5"],
     pricePaise: 119900,
     mrpPaise: 149900,
     badge: "MOST WANTED",
@@ -281,6 +288,7 @@ export const MOCK_PRODUCTS: StorefrontProduct[] = [
     stickerFinish: "MATTE DTF",
     sigilId: "razor-crown",
     imageUrl: "/images/products/women-studded-tee.jpg",
+    offerTags: ["BOGO", "60OFF", "THREAD10"],
     pricePaise: 89900,
     mrpPaise: 119900,
     badge: "SAVE 25%",
@@ -309,6 +317,7 @@ export const MOCK_PRODUCTS: StorefrontProduct[] = [
     stickerFinish: "CHROME FOIL",
     sigilId: "axe-crest",
     imageUrl: "/images/products/women-swag-tee.jpg",
+    offerTags: ["BOGO", "60OFF", "PREPAID5"],
     pricePaise: 74900,
     mrpPaise: 99900,
     badge: "SAVE 25%",
@@ -337,6 +346,7 @@ export const MOCK_PRODUCTS: StorefrontProduct[] = [
     stickerFinish: "MATTE DTF",
     sigilId: "thorn-wings",
     imageUrl: "/images/posters/poster-1-snow-hero.jpg",
+    offerTags: ["60OFF", "THREAD10", "PREPAID5"],
     pricePaise: 159900,
     mrpPaise: 199900,
     badge: "DROP 01",
