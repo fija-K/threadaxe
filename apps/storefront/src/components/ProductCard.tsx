@@ -1,10 +1,8 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
 import { formatInrFromPaise } from "@threadaxe/ui";
 import type { StorefrontProduct } from "@/src/lib/catalog";
-import { GarmentPreview } from "@/src/components/GarmentGraphic";
 import { useBagStore } from "@/src/store/bag-store";
 
 type Props = {
@@ -12,13 +10,11 @@ type Props = {
 };
 
 export function ProductCard({ product }: Props) {
-  const [view, setView] = useState<"front" | "back">("back");
   const addItem = useBagStore((s) => s.addItem);
   const m = product.measurements.M;
 
   return (
     <article className="group flex flex-col border border-[#27272A] bg-[#060708]">
-      {/* Matte-grey card pad with L-shaped [ ] crop brackets */}
       <div className="relative aspect-[4/5] w-full overflow-hidden border-b border-[#27272A] bg-[#2A2A2A]">
         {/* L-shaped corner brackets */}
         <span className="pointer-events-none absolute left-2 top-2 z-10 h-3 w-3 border-l border-t border-[#F3F0E9]" />
@@ -33,34 +29,12 @@ export function ProductCard({ product }: Props) {
         )}
 
         <Link href={`/product/${product.slug}`} className="block h-full w-full">
-          <GarmentPreview
-            category={product.category}
-            sigilId={product.sigilId}
-            view={view}
-            tone={product.garmentTone}
-            chrome={product.stickerFinish === "CHROME FOIL"}
+          <img
+            src={product.imageUrl}
+            alt={product.title}
+            className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
           />
         </Link>
-
-        {/* Front / Back Swipe Dots */}
-        <div className="absolute bottom-3 left-1/2 z-10 flex -translate-x-1/2 items-center gap-2 bg-[#060708]/80 px-2.5 py-1">
-          <button
-            type="button"
-            onClick={() => setView("front")}
-            className={`h-1.5 w-1.5 transition ${
-              view === "front" ? "bg-[#F3F0E9]" : "bg-[#52525B]"
-            }`}
-            aria-label={`Show front view of ${product.title}`}
-          />
-          <button
-            type="button"
-            onClick={() => setView("back")}
-            className={`h-1.5 w-1.5 transition ${
-              view === "back" ? "bg-[#F3F0E9]" : "bg-[#52525B]"
-            }`}
-            aria-label={`Show back cybersigil view of ${product.title}`}
-          />
-        </div>
       </div>
 
       {/* Telemetry & Title */}

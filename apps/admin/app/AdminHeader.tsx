@@ -55,6 +55,9 @@ export function AdminHeader() {
           <Link href="/orders" className="hover:text-[#F3F0E9]">
             ORDERS &amp; DTF
           </Link>
+          <Link href="/reels" className="hover:text-[#F3F0E9]">
+            REEL APPROVAL
+          </Link>
           <button
             type="button"
             onClick={toggleTheme}

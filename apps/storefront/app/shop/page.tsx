@@ -62,7 +62,7 @@ export default function ShopPage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase">
-          {(["ALL", "TEES", "HOODIES"] as const).map((c) => (
+          {(["ALL", "KNITS", "TEES", "HOODIES", "DRESSES"] as const).map((c) => (
             <button
               key={c}
               type="button"

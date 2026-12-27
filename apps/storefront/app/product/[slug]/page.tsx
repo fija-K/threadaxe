@@ -62,13 +62,21 @@ export default function ProductDetailPage() {
               ))}
             </div>
 
-            <GarmentPreview
-              category={product.category}
-              sigilId={product.sigilId}
-              view={view}
-              tone={product.garmentTone}
-              chrome={product.stickerFinish === "CHROME FOIL"}
-            />
+            {view === "front" ? (
+              <img
+                src={product.imageUrl}
+                alt={product.title}
+                className="h-full w-full object-cover"
+              />
+            ) : (
+              <GarmentPreview
+                category={product.category === "DRESSES" || product.category === "KNITS" ? "TEES" : product.category}
+                sigilId={product.sigilId}
+                view={view}
+                tone={product.garmentTone}
+                chrome={product.stickerFinish === "CHROME FOIL"}
+              />
+            )}
 
             <div className="absolute bottom-4 left-4 z-10 bg-[#060708]/85 px-2.5 py-1 font-mono text-[10px] uppercase text-[#D4D4D8]">
               {modelFit === "FEMALE"
