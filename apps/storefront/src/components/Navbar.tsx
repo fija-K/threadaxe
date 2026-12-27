@@ -76,7 +76,7 @@ export function Navbar() {
               <Link href="/shop" className="hover:text-[#F3F0E9]">
                 NEW
               </Link>
-              <Link href="/#wardrobe" className="hover:text-[#F3F0E9]">
+              <Link href="/men" className="hover:text-[#F3F0E9]">
                 MOST WANTED
               </Link>
               <Link href="/reels" className="hover:text-[#F3F0E9]">
