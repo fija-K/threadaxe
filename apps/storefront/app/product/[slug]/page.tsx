@@ -10,15 +10,26 @@ import {
   getProductBySlug,
   type GarmentSize,
 } from "@/src/lib/catalog";
-import { useProduct } from "@/src/hooks/use-catalog";
+import { useProduct, useProducts } from "@/src/hooks/use-catalog";
 import { useBagStore } from "@/src/store/bag-store";
+import { ProductCard } from "@/src/components/ProductCard";
 
 const SIZES: GarmentSize[] = ["S", "M", "L", "XL"];
 
 export default function ProductDetailPage() {
   const params = useParams<{ slug: string }>();
   const { data: fetchedProduct } = useProduct(params.slug);
+  const { data: allProducts = MOCK_PRODUCTS } = useProducts();
   const product = fetchedProduct ?? getProductBySlug(params.slug) ?? MOCK_PRODUCTS[0];
+
+  const relatedOutfits = allProducts
+    .filter((p) => p.id !== product.id)
+    .sort((a, b) => {
+      const aMatch = a.genderTags.some((g) => product.genderTags.includes(g)) ? 1 : 0;
+      const bMatch = b.genderTags.some((g) => product.genderTags.includes(g)) ? 1 : 0;
+      return bMatch - aMatch;
+    })
+    .slice(0, 4);
 
   const gallery = product.gallery?.length ? product.gallery : [product.imageUrl];
   const [activeImgIdx, setActiveImgIdx] = useState(0);
@@ -239,6 +250,32 @@ export default function ProductDetailPage() {
           </p>
         </div>
       </div>
+
+      {/* Related Outfits / Recommendations */}
+      <section className="mt-16 border-t border-[#27272A] pt-10">
+        <div className="mb-6 flex items-end justify-between">
+          <div>
+            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#A1A1AA]">
+              COMPLETE THE FIT // SIMILAR PIECES
+            </p>
+            <h2 className="mt-1 font-display text-2xl font-black uppercase sm:text-3xl">
+              YOU MAY ALSO LIKE
+            </h2>
+          </div>
+          <Link
+            href={product.genderTags.includes("WOMEN") ? "/women" : "/men"}
+            className="font-mono text-xs uppercase tracking-[0.16em] underline"
+          >
+            VIEW MORE -&gt;
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+          {relatedOutfits.map((item) => (
+            <ProductCard key={item.id} product={item} />
+          ))}
+        </div>
+      </section>
 
       {/* Mobile Sticky Bottom Bar */}
       <div className="fixed inset-x-0 bottom-0 z-30 flex items-center gap-2 border-t border-[#27272A] bg-[#060708] p-3 md:hidden">
