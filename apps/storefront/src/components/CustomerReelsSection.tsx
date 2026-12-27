@@ -2,6 +2,7 @@
 
 import { useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { ChevronLeft, ChevronRight, Play, Plus, Volume2, VolumeX, X } from "lucide-react";
 import { MOCK_PRODUCTS } from "@/src/lib/catalog";
 import { useCommunityStore } from "@/src/store/community-store";
@@ -106,10 +107,12 @@ export function CustomerReelsSection() {
               className="group relative w-[240px] shrink-0 overflow-hidden border border-[#27272A] bg-[#101010] sm:w-[270px]"
               style={{ aspectRatio: "9 / 15" }}
             >
-              <img
+              <Image
                 src={reel.mediaUrl}
                 alt={reel.productTitle}
-                className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-105"
+                fill
+                sizes="(max-width: 640px) 240px, 270px"
+                className="object-cover object-top transition duration-500 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent" />
 

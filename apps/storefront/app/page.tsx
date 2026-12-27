@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { MOCK_PRODUCTS } from "@/src/lib/catalog";
 import { ProductCard } from "@/src/components/ProductCard";
 import { CustomerReelsSection } from "@/src/components/CustomerReelsSection";
@@ -36,10 +37,13 @@ export default function StorefrontHomePage() {
     <div className="pb-16">
       {/* ================= 1. FULL-BLEED CAMPAIGN HERO ================= */}
       <section className="relative h-[84vh] min-h-[560px] max-h-[860px] w-full overflow-hidden border-b border-[#27272A] bg-black">
-        <img
+        <Image
           src={activeHero.img}
           alt={activeHero.headline}
-          className="mx-auto h-full w-full max-w-[1800px] object-cover object-top"
+          fill
+          priority
+          sizes="100vw"
+          className="mx-auto max-w-[1800px] object-cover object-top"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-black/25" />
 
