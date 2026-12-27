@@ -55,7 +55,7 @@ export function ProductCard({ product }: Props) {
             </span>
           </div>
           <p className="mt-0.5 font-mono text-[10px] uppercase tracking-wider text-[#71717A]">
-            {product.gsm} GSM • {product.stickerFinish}
+            {product.gsm} GSM • ★ {product.rating.toFixed(1)} ({product.reviewCount})
           </p>
         </div>
 

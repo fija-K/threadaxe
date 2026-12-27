@@ -47,6 +47,9 @@ export type StorefrontProduct = {
   imageUrl: string;
   gallery: string[];
   offerTags: OfferHashtag[];
+  rating: number;
+  reviewCount: number;
+  topReview: string;
   pricePaise: number;
   mrpPaise: number;
   badge?: string;
@@ -151,6 +154,9 @@ export const MOCK_PRODUCTS: StorefrontProduct[] = [
       "/images/posters/poster-10-combined-dark-mystery.jpg",
     ],
     offerTags: ["BOGO", "THREAD10", "PREPAID5"],
+    rating: 4.9,
+    reviewCount: 142,
+    topReview: "Raw frayed hem sits super clean, heavy 360 GSM feel.",
     pricePaise: 149900,
     mrpPaise: 189900,
     badge: "MOST WANTED",
@@ -184,6 +190,9 @@ export const MOCK_PRODUCTS: StorefrontProduct[] = [
       "/images/posters/poster-5-wardrobe-guy.jpg",
     ],
     offerTags: ["BOGO", "60OFF", "THREAD10"],
+    rating: 4.8,
+    reviewCount: 96,
+    topReview: "Waffle texture and metallic cross look insane in person.",
     pricePaise: 139900,
     mrpPaise: 169900,
     badge: "SAVE 18%",
@@ -218,6 +227,9 @@ export const MOCK_PRODUCTS: StorefrontProduct[] = [
       "/images/posters/poster-11-combined-pink-mystery.jpg",
     ],
     offerTags: ["BOGO", "THREAD10", "PREPAID5"],
+    rating: 4.9,
+    reviewCount: 118,
+    topReview: "Skull print + sleeve script is crazy sharp.",
     pricePaise: 149900,
     mrpPaise: 179900,
     badge: "DROP 01",
@@ -248,6 +260,9 @@ export const MOCK_PRODUCTS: StorefrontProduct[] = [
     imageUrl: "/images/products/men-eyes-knit.jpg",
     gallery: ["/images/products/men-eyes-knit.jpg"],
     offerTags: ["60OFF", "THREAD10", "PREPAID5"],
+    rating: 4.7,
+    reviewCount: 64,
+    topReview: "Minimal, heavy, goes with every cargo.",
     pricePaise: 129900,
     mrpPaise: 159900,
     badge: "UNISEX",
@@ -283,6 +298,9 @@ export const MOCK_PRODUCTS: StorefrontProduct[] = [
       "/images/posters/poster-10-combined-dark-mystery.jpg",
     ],
     offerTags: ["60OFF", "THREAD10", "PREPAID5"],
+    rating: 5.0,
+    reviewCount: 184,
+    topReview: "Best fit ever, looks unreal under a leather jacket.",
     pricePaise: 119900,
     mrpPaise: 149900,
     badge: "MOST WANTED",
@@ -318,6 +336,9 @@ export const MOCK_PRODUCTS: StorefrontProduct[] = [
       "/images/posters/poster-11-combined-pink-mystery.jpg",
     ],
     offerTags: ["BOGO", "60OFF", "THREAD10"],
+    rating: 4.9,
+    reviewCount: 109,
+    topReview: "The metal clasp neckline & studs are 10/10.",
     pricePaise: 89900,
     mrpPaise: 119900,
     badge: "SAVE 25%",
@@ -351,6 +372,9 @@ export const MOCK_PRODUCTS: StorefrontProduct[] = [
       "/images/posters/poster-9-crimson-swag-tee.jpg",
     ],
     offerTags: ["BOGO", "60OFF", "PREPAID5"],
+    rating: 4.8,
+    reviewCount: 87,
+    topReview: "Perfect cropped baby fit, super soft stretch.",
     pricePaise: 74900,
     mrpPaise: 99900,
     badge: "SAVE 25%",
@@ -384,6 +408,9 @@ export const MOCK_PRODUCTS: StorefrontProduct[] = [
       "/images/posters/poster-3-campaign-zip.jpg",
     ],
     offerTags: ["60OFF", "THREAD10", "PREPAID5"],
+    rating: 5.0,
+    reviewCount: 156,
+    topReview: "380 GSM fleece keeps you warm & oversized drop looks fire.",
     pricePaise: 159900,
     mrpPaise: 199900,
     badge: "DROP 01",

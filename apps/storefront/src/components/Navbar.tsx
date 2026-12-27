@@ -73,7 +73,7 @@ export function Navbar() {
                 WOMEN
               </Link>
               <span className="text-[#3F3F46]">|</span>
-              <Link href="/men" className="hover:text-[#F3F0E9]">
+              <Link href="/most-wanted" className="hover:text-[#F3F0E9]">
                 MOST WANTED
               </Link>
               <Link href="/reels" className="hover:text-[#F3F0E9]">
@@ -122,7 +122,7 @@ export function Navbar() {
               <Link href="/women" onClick={() => setMobileMenuOpen(false)} className="py-3 text-[#F3F0E9]">
                 02 // WOMEN
               </Link>
-              <Link href="/men" onClick={() => setMobileMenuOpen(false)} className="py-3 text-[#D4D4D8]">
+              <Link href="/most-wanted" onClick={() => setMobileMenuOpen(false)} className="py-3 text-[#D4D4D8]">
                 03 // MOST WANTED
               </Link>
               <Link href="/reels" onClick={() => setMobileMenuOpen(false)} className="py-3 text-[#F3F0E9]">
