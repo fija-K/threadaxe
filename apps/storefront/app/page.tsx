@@ -46,14 +46,14 @@ export default function StorefrontHomePage() {
   const womenWardrobeList = WARDROBE_CATEGORIES.filter((w) => w.gender === "WOMEN");
 
   const menProducts = products.filter((p) => {
-    const genderOk = p.genderTags.includes("MEN") || p.genderTags.includes("UNISEX");
+    const genderOk = p.genderTags.includes("MEN");
     const catOk =
       selectedMenWardrobe === "ALL" || p.wardrobeCategory === selectedMenWardrobe;
     return genderOk && catOk;
   });
 
   const womenProducts = products.filter((p) => {
-    const genderOk = p.genderTags.includes("WOMEN") || p.genderTags.includes("UNISEX");
+    const genderOk = p.genderTags.includes("WOMEN");
     const catOk =
       selectedWomenWardrobe === "ALL" || p.wardrobeCategory === selectedWomenWardrobe;
     return genderOk && catOk;
@@ -197,29 +197,65 @@ export default function StorefrontHomePage() {
             </Link>
           </div>
 
-          <div className="mx-auto grid max-w-4xl gap-6 md:grid-cols-2">
-            {menPosters.map((poster) => (
-              <Link
-                key={poster.title}
-                href={poster.href}
-                className="group relative aspect-[3/4] overflow-hidden border border-[#27272A] bg-[#141416]"
-              >
-                <img
-                  src={poster.img}
-                  alt={poster.title}
-                  className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
-                <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between">
-                  <span className="font-display text-base font-bold uppercase text-white">
-                    {poster.title}
-                  </span>
-                  <span className="bg-white px-2.5 py-1 font-mono text-[10px] font-bold uppercase text-black">
-                    SHOP -&gt;
-                  </span>
+          <div className="grid gap-6 lg:grid-cols-12">
+            {/* 2 Men's Posters */}
+            <div className="grid gap-4 sm:grid-cols-2 lg:col-span-8">
+              {menPosters.map((poster) => (
+                <Link
+                  key={poster.title}
+                  href={poster.href}
+                  className="group relative aspect-[3/4] overflow-hidden border border-[#27272A] bg-[#141416]"
+                >
+                  <img
+                    src={poster.img}
+                    alt={poster.title}
+                    className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
+                  <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between">
+                    <span className="font-display text-base font-bold uppercase text-white">
+                      {poster.title}
+                    </span>
+                    <span className="bg-white px-2.5 py-1 font-mono text-[10px] font-bold uppercase text-black">
+                      SHOP -&gt;
+                    </span>
+                  </div>
+                </Link>
+              ))}
+            </div>
+
+            {/* Aesthetic Manifesto / Quote Block filling side space */}
+            <div className="flex flex-col justify-between border border-[#27272A] bg-[#101010] p-6 lg:col-span-4 lg:p-8">
+              <div>
+                <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#A1A1AA]">
+                  THREADAXE // MANIFESTO
+                </p>
+                <blockquote className="mt-4 font-display text-3xl font-black uppercase leading-[1.05] tracking-tight text-[#F3F0E9] xl:text-4xl">
+                  &ldquo;BUILT IN THE DARK. WORN WITHOUT PERMISSION.&rdquo;
+                </blockquote>
+                <p className="mt-4 font-mono text-xs leading-relaxed text-[#A1A1AA]">
+                  Heavyweight 340–380 GSM ribbed &amp; waffle knits with raw open-loop frayed
+                  hems and matte DTF cybersigil prints. Manufactured in our Jewar unit.
+                </p>
+              </div>
+
+              <div className="mt-8 space-y-3 border-t border-[#27272A] pt-5 font-mono text-[11px] uppercase tracking-[0.16em]">
+                <div className="flex justify-between text-[#D4D4D8]">
+                  <span>SILHOUETTE</span>
+                  <span>BOXY DROP-SHOULDER</span>
                 </div>
-              </Link>
-            ))}
+                <div className="flex justify-between text-[#D4D4D8]">
+                  <span>HEM FINISH</span>
+                  <span>RAW DISTRESSED</span>
+                </div>
+                <Link
+                  href="/shop?gender=MEN"
+                  className="mt-4 block w-full bg-[#F3F0E9] py-3 text-center text-xs font-bold text-[#060708] transition hover:bg-white"
+                >
+                  EXPLORE MEN&apos;S DROP -&gt;
+                </Link>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -317,30 +353,31 @@ export default function StorefrontHomePage() {
             </Link>
           </div>
 
-          <div className="grid gap-4 md:grid-cols-2">
-            {womenPosters.map((poster) => (
-              <Link
-                key={poster.title}
-                href={poster.href}
-                className="group relative aspect-video overflow-hidden border border-[#27272A] bg-[#141416]"
-              >
-                <img
-                  src={poster.img}
-                  alt={poster.title}
-                  className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
-                <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between">
-                  <span className="font-display text-sm font-bold uppercase text-white">
-                    {poster.title}
-                  </span>
-                  <span className="bg-white px-2 py-1 font-mono text-[10px] font-bold uppercase text-black">
-                    SHOP -&gt;
-                  </span>
-                </div>
-              </Link>
-            ))}
-          </div>
+          {/* Single Full-Width Women's Hero Poster */}
+          <Link
+            href={womenPosters[0].href}
+            className="group relative block aspect-video w-full overflow-hidden border border-[#27272A] bg-[#141416]"
+          >
+            <img
+              src={womenPosters[0].img}
+              alt={womenPosters[0].title}
+              className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-[1.02]"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
+            <div className="absolute bottom-5 left-5 right-5 flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#F3F0E9]">
+                  WOMEN // FEATURED DROP
+                </p>
+                <h3 className="mt-1 font-display text-2xl font-black uppercase text-white sm:text-4xl">
+                  {womenPosters[0].title}
+                </h3>
+              </div>
+              <span className="bg-white px-5 py-2.5 font-mono text-xs font-bold uppercase tracking-[0.16em] text-black">
+                SHOP NOW -&gt;
+              </span>
+            </div>
+          </Link>
         </div>
 
         {/* WOMEN MOST WANTED WARDROBE */}
@@ -414,6 +451,34 @@ export default function StorefrontHomePage() {
               <ProductCard key={product.id} product={product} />
             ))}
           </div>
+        </div>
+
+        {/* Final Full-Width Women's Hoodie Poster */}
+        <div className="mx-auto max-w-[1440px] px-4 pb-10 sm:px-6">
+          <Link
+            href="/product/cybersigil-winter-hoodie-08"
+            className="group relative block aspect-video w-full overflow-hidden border border-[#27272A] bg-[#141416]"
+          >
+            <img
+              src="/images/posters/poster-1-snow-hero.jpg"
+              alt="Winter Cybersigil Hoodie"
+              className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-[1.02]"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent" />
+            <div className="absolute bottom-5 left-5 right-5 flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#F3F0E9]">
+                  FINAL DROP // 380 GSM WINTER FLEECE
+                </p>
+                <h3 className="mt-1 font-display text-2xl font-black uppercase text-white sm:text-4xl">
+                  CYBERSIGIL OVERSIZED HOODIE
+                </h3>
+              </div>
+              <span className="bg-white px-5 py-2.5 font-mono text-xs font-bold uppercase tracking-[0.16em] text-black">
+                SHOP HOODIE -&gt;
+              </span>
+            </div>
+          </Link>
         </div>
       </section>
 
