@@ -49,7 +49,7 @@ export function CustomerReelsSection() {
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
         <div>
           <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#A1A1AA]">
-            OFF DUTY // CUSTOMER FIT CHECKS
+            THREADAXE // CUSTOMER FIT CHECKS
           </p>
           <h2 className="mt-1 font-display text-2xl font-black uppercase tracking-tight sm:text-3xl">
             SHOP THE LOOK

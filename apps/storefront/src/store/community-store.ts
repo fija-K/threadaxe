@@ -42,7 +42,7 @@ const INITIAL_CUSTOMER_REELS: CustomerReel[] = [
     productSlug: "xray-skeleton-mesh-dress",
     priceInr: 1199,
     caption: "Fit check in the sheer ribcage dress + leather.",
-    mediaUrl: "/images/posters/poster-7-pink-skeleton-dress.jpg",
+    mediaUrl: "/images/posters/wardrobe-cutout-woman-skeleton.jpg",
     status: "APPROVED",
     createdAt: "2026-12-27",
   },
@@ -66,7 +66,7 @@ const INITIAL_CUSTOMER_REELS: CustomerReel[] = [
     productSlug: "studded-skull-vneck-tee",
     priceInr: 899,
     caption: "The metal clasp neckline detail is insane.",
-    mediaUrl: "/images/posters/poster-8-pink-studded-skull-tee.jpg",
+    mediaUrl: "/images/posters/poster-2-wardrobe-girl.jpg",
     status: "APPROVED",
     createdAt: "2026-12-27",
   },
@@ -110,7 +110,7 @@ export const useCommunityStore = create<CommunityState>()(
         })),
     }),
     {
-      name: "threadaxe_community_v1",
+      name: "threadaxe_community_v2",
     }
   )
 );
