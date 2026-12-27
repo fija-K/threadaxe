@@ -8,7 +8,6 @@ import {
   type WardrobeCategoryKey,
 } from "@/src/lib/catalog";
 import { ProductCard } from "@/src/components/ProductCard";
-import { ProductReelsTheater } from "@/src/components/ProductReelsTheater";
 import { CustomerReelsSection } from "@/src/components/CustomerReelsSection";
 import { SignInModal } from "@/src/components/SignInModal";
 import { useProducts } from "@/src/hooks/use-catalog";
@@ -484,9 +483,6 @@ export default function StorefrontHomePage() {
 
       {/* ================= 5. OFF DUTY CUSTOMER FIT-CHECK REELS ================= */}
       <CustomerReelsSection />
-
-      {/* ================= 6. COD-STYLE TACTICAL PRODUCT REELS ================= */}
-      <ProductReelsTheater />
 
       <SignInModal isOpen={signInOpen} onClose={() => setSignInOpen(false)} />
     </div>
