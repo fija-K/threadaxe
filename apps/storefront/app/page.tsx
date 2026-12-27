@@ -197,12 +197,12 @@ export default function StorefrontHomePage() {
             </Link>
           </div>
 
-          <div className="grid gap-4 md:grid-cols-2">
+          <div className="mx-auto grid max-w-4xl gap-6 md:grid-cols-2">
             {menPosters.map((poster) => (
               <Link
                 key={poster.title}
                 href={poster.href}
-                className="group relative aspect-[4/3] overflow-hidden border border-[#27272A] bg-[#141416]"
+                className="group relative aspect-[3/4] overflow-hidden border border-[#27272A] bg-[#141416]"
               >
                 <img
                   src={poster.img}
@@ -317,12 +317,12 @@ export default function StorefrontHomePage() {
             </Link>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-4 md:grid-cols-2">
             {womenPosters.map((poster) => (
               <Link
                 key={poster.title}
                 href={poster.href}
-                className="group relative aspect-[4/3] overflow-hidden border border-[#27272A] bg-[#141416]"
+                className="group relative aspect-video overflow-hidden border border-[#27272A] bg-[#141416]"
               >
                 <img
                   src={poster.img}
