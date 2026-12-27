@@ -32,7 +32,7 @@ export function ProductCard({ product }: Props) {
           <img
             src={product.imageUrl}
             alt={product.title}
-            className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+            className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-105"
           />
         </Link>
       </div>

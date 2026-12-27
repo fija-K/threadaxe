@@ -89,13 +89,13 @@ export default function StorefrontHomePage() {
   return (
     <div className="pb-16">
       {/* ================= 1. REPRESENT / DOLLS KILL FULL-BLEED CINEMATIC HERO ================= */}
-      <section className="relative h-[78vh] min-h-[520px] w-full overflow-hidden border-b border-[#27272A] bg-black">
+      <section className="relative h-[84vh] min-h-[560px] max-h-[860px] w-full overflow-hidden border-b border-[#27272A] bg-black">
         <img
           src={activeHero.img}
           alt={activeHero.headline}
-          className="h-full w-full object-cover object-center transition-transform duration-[4000ms] ease-out scale-105"
+          className="mx-auto h-full w-full max-w-[1800px] object-cover object-top"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-black/40" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-black/25" />
 
         <div className="absolute inset-x-0 bottom-10 mx-auto flex max-w-[1440px] flex-col items-center px-4 text-center">
           <p className="font-mono text-[11px] uppercase tracking-[0.26em] text-[#F3F0E9]">
@@ -221,7 +221,7 @@ export default function StorefrontHomePage() {
               <img
                 src={poster.img}
                 alt={poster.title}
-                className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
               <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between">
