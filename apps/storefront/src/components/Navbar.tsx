@@ -66,10 +66,10 @@ export function Navbar() {
             </Link>
 
             <div className="hidden items-center gap-4 pl-4 font-mono text-[11px] uppercase tracking-[0.16em] text-[#D4D4D8] lg:flex">
-              <Link href="/#men-section" className="font-bold text-[#F3F0E9] hover:underline">
+              <Link href="/men" className="font-bold text-[#F3F0E9] hover:underline">
                 MEN
               </Link>
-              <Link href="/#women-section" className="font-bold text-[#F3F0E9] hover:underline">
+              <Link href="/women" className="font-bold text-[#F3F0E9] hover:underline">
                 WOMEN
               </Link>
               <span className="text-[#3F3F46]">|</span>

@@ -117,24 +117,18 @@ export default function StorefrontHomePage() {
           </p>
 
           <div className="mt-6 flex flex-wrap justify-center gap-3">
-            <button
-              type="button"
-              onClick={() =>
-                document.getElementById("men-section")?.scrollIntoView({ behavior: "smooth" })
-              }
+            <Link
+              href="/men"
               className="bg-white px-7 py-3 font-mono text-xs font-bold uppercase tracking-[0.2em] text-black transition hover:bg-[#F3F0E9]"
             >
               SHOP MEN
-            </button>
-            <button
-              type="button"
-              onClick={() =>
-                document.getElementById("women-section")?.scrollIntoView({ behavior: "smooth" })
-              }
+            </Link>
+            <Link
+              href="/women"
               className="border border-white bg-black/60 px-7 py-3 font-mono text-xs font-bold uppercase tracking-[0.2em] text-white transition hover:bg-white hover:text-black"
             >
               SHOP WOMEN
-            </button>
+            </Link>
           </div>
 
           <div className="mt-5 flex gap-2">
@@ -173,6 +167,53 @@ export default function StorefrontHomePage() {
           >
             {user ? "MEMBER PROFILE" : "SIGN IN / JOIN"}
           </button>
+        </div>
+      </section>
+
+      {/* ================= 2B. OFFERS & NEW ARRIVALS (BOGO, 60% OFF) ================= */}
+      <section className="border-b border-[#27272A]">
+        <div className="grid grid-cols-2 border-b border-[#27272A] bg-[#060708] text-center font-mono text-[11px] font-bold uppercase tracking-[0.16em] md:grid-cols-4">
+          <div className="border-b border-r border-[#27272A] p-4 md:border-b-0">
+            <span className="text-[#E86870]">OFFER 01 //</span> BUY 1 GET 1 FREE
+          </div>
+          <div className="border-b border-[#27272A] p-4 md:border-b-0 md:border-r">
+            <span className="text-[#E86870]">OFFER 02 //</span> UP TO 60% OFF SITEWIDE
+          </div>
+          <div className="border-r border-[#27272A] p-4">
+            <span className="text-[#70C99C]">CODE: THREAD10 //</span> EXTRA 10% OFF
+          </div>
+          <div className="p-4">
+            <span className="text-[#70C99C]">PREPAID UPI //</span> INSTANT 5% OFF
+          </div>
+        </div>
+
+        <div className="mx-auto max-w-[1440px] px-4 py-10 sm:px-6">
+          <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#A1A1AA]">
+                DROP 01 // MEN &amp; WOMEN
+              </p>
+              <h2 className="mt-1 font-display text-2xl font-black uppercase sm:text-4xl">
+                NEW ARRIVALS
+              </h2>
+            </div>
+            <div className="flex gap-3 font-mono text-xs uppercase tracking-[0.14em]">
+              <Link href="/men" className="underline">
+                MEN PAGE -&gt;
+              </Link>
+              <Link href="/women" className="underline">
+                WOMEN PAGE -&gt;
+              </Link>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+            {[products[0], products[4], products[2], products[6]]
+              .filter(Boolean)
+              .map((product) => (
+                <ProductCard key={`new_${product.id}`} product={product} />
+              ))}
+          </div>
         </div>
       </section>
 
