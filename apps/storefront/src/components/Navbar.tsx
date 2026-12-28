@@ -115,42 +115,80 @@ export function Navbar() {
           </div>
         </div>
 
-        {/* Mobile Hamburger Drawer (holds Nav + Search + Wishlist + Theme) */}
+        {/* Smooth Left-to-Right Slide-Over Hamburger Drawer */}
         {mobileMenuOpen && (
-          <div className="border-t border-[var(--ta-ui-border)] bg-[var(--ta-ui-bg)] px-4 py-4 md:hidden">
-            <div className="flex flex-col space-y-1 text-sm font-medium">
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  setSearchOpen(true);
-                }}
-                className="flex items-center gap-2 py-2.5 text-left"
-              >
-                <Search className="h-4 w-4" />
-                <span>Search</span>
-              </button>
-              <Link href="/men" onClick={() => setMobileMenuOpen(false)} className="py-2.5">
-                Men
-              </Link>
-              <Link href="/women" onClick={() => setMobileMenuOpen(false)} className="py-2.5">
-                Women
-              </Link>
-              <Link href="/most-wanted" onClick={() => setMobileMenuOpen(false)} className="py-2.5">
-                Most Wanted
-              </Link>
-              <Link href="/reels" onClick={() => setMobileMenuOpen(false)} className="py-2.5">
-                Reels
-              </Link>
-              <Link href="/wishlist" onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-2 py-2.5">
-                <Heart className={`h-4 w-4 ${wishlistCount > 0 ? "fill-[#E86870] text-[#E86870]" : ""}`} />
-                <span>Wishlist {wishlistCount > 0 ? `(${wishlistCount})` : ""}</span>
-              </Link>
-              <div className="flex items-center justify-between pt-2">
+          <div className="fixed inset-0 z-50 flex md:hidden">
+            {/* Slide-in Panel */}
+            <aside className="flex h-[100dvh] w-[82vw] max-w-xs flex-col justify-between bg-[var(--ta-ui-bg)] p-5 text-[var(--ta-ui-fg)] shadow-2xl transition-transform duration-300 ease-out">
+              <div>
+                <div className="flex items-center justify-between border-b border-[var(--ta-ui-border)] pb-4">
+                  <img
+                    src={
+                      theme === "light"
+                        ? "/brand/logos/threadaxe-wordmark-black.svg"
+                        : "/brand/logos/threadaxe-wordmark-white.svg"
+                    }
+                    alt="ThreadAxe"
+                    className="h-4 w-auto"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="p-1 text-[var(--ta-ui-muted)] hover:text-[var(--ta-ui-fg)]"
+                    aria-label="Close menu"
+                  >
+                    <X className="h-5 w-5" />
+                  </button>
+                </div>
+
+                <div className="mt-5 flex flex-col space-y-1 text-base font-medium">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMobileMenuOpen(false);
+                      setSearchOpen(true);
+                    }}
+                    className="flex items-center gap-3 py-3 text-left"
+                  >
+                    <Search className="h-4 w-4" />
+                    <span>Search</span>
+                  </button>
+                  <Link href="/men" onClick={() => setMobileMenuOpen(false)} className="py-3">
+                    Men
+                  </Link>
+                  <Link href="/women" onClick={() => setMobileMenuOpen(false)} className="py-3">
+                    Women
+                  </Link>
+                  <Link href="/most-wanted" onClick={() => setMobileMenuOpen(false)} className="py-3">
+                    Most Wanted
+                  </Link>
+                  <Link href="/reels" onClick={() => setMobileMenuOpen(false)} className="py-3">
+                    Reels
+                  </Link>
+                  <Link
+                    href="/wishlist"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="flex items-center gap-3 py-3"
+                  >
+                    <Heart className={`h-4 w-4 ${wishlistCount > 0 ? "fill-[#E86870] text-[#E86870]" : ""}`} />
+                    <span>Wishlist {wishlistCount > 0 ? `(${wishlistCount})` : ""}</span>
+                  </Link>
+                </div>
+              </div>
+
+              <div className="flex items-center justify-between border-t border-[var(--ta-ui-border)] pt-4">
                 <span className="text-xs text-[var(--ta-ui-muted)]">Appearance</span>
                 <ThemeToggleButton />
               </div>
-            </div>
+            </aside>
+
+            {/* Dimmed Backdrop */}
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen(false)}
+              className="flex-1 bg-black/70 backdrop-blur-sm"
+              aria-label="Close menu backdrop"
+            />
           </div>
         )}
       </header>
