@@ -32,10 +32,13 @@ html {
   font-family: var(--ta-font-body);
 }
 
+html,
 body {
   font-family: var(--ta-font-body);
   background-color: var(--ta-ui-bg);
   color: var(--ta-ui-fg);
+  overflow-x: hidden;
+  max-width: 100%;
 }
 
 .font-display {

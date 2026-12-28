@@ -28,13 +28,13 @@ export function Navbar() {
           Free shipping over ₹1,499 &middot; Use code THREAD10 for 10% off
         </div>
 
-        <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-6">
+        <div className="mx-auto flex h-14 max-w-[1440px] items-center justify-between gap-2 px-3 sm:h-16 sm:gap-4 sm:px-6">
           {/* Left: Hamburger + Nav Links (desktop) */}
-          <div className="flex flex-1 items-center gap-6">
+          <div className="flex items-center gap-4 md:flex-1">
             <button
               type="button"
               onClick={() => setMobileMenuOpen((v) => !v)}
-              className="flex h-9 w-9 shrink-0 items-center justify-center text-[var(--ta-ui-fg)] md:hidden"
+              className="flex h-8 w-8 shrink-0 items-center justify-center text-[var(--ta-ui-fg)] md:hidden"
               aria-label="Toggle navigation menu"
             >
               {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -57,7 +57,7 @@ export function Navbar() {
           </div>
 
           {/* Center: Non-overlapping Brand Logo */}
-          <Link href="/" className="flex shrink-0 items-center justify-center px-2">
+          <Link href="/" className="flex shrink-0 items-center justify-center px-1 sm:px-2">
             <img
               src={
                 theme === "light"
@@ -65,16 +65,16 @@ export function Navbar() {
                   : "/brand/logos/threadaxe-wordmark-white.svg"
               }
               alt="ThreadAxe"
-              className="h-4 w-auto sm:h-5"
+              className="h-3.5 w-auto sm:h-5"
             />
           </Link>
 
-          {/* Right: Utility Actions */}
-          <div className="flex flex-1 items-center justify-end gap-2 sm:gap-3">
+          {/* Right: Utility Actions (Mobile: ONLY User & Cart; Desktop: Search, Wishlist, User, Theme, Cart) */}
+          <div className="flex items-center justify-end gap-2 sm:gap-3 md:flex-1">
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
-              className="flex h-9 items-center gap-1.5 px-2 text-xs font-medium text-[var(--ta-ui-fg)] transition hover:opacity-75"
+              className="hidden h-9 items-center gap-1.5 px-2 text-xs font-medium text-[var(--ta-ui-fg)] transition hover:opacity-75 md:flex"
               aria-label="Search products"
             >
               <Search className="h-4 w-4" />
@@ -82,7 +82,7 @@ export function Navbar() {
 
             <Link
               href="/wishlist"
-              className="relative flex h-9 items-center gap-1.5 px-2 text-xs font-medium text-[var(--ta-ui-fg)] transition hover:opacity-75"
+              className="relative hidden h-9 items-center gap-1 px-2 text-xs font-medium text-[var(--ta-ui-fg)] transition hover:opacity-75 md:flex"
               aria-label="Wishlist"
             >
               <Heart className={`h-4 w-4 ${wishlistCount > 0 ? "fill-[#E86870] text-[#E86870]" : ""}`} />
@@ -92,19 +92,21 @@ export function Navbar() {
             <button
               type="button"
               onClick={() => setSignInOpen(true)}
-              className="flex h-9 items-center gap-1.5 px-2 text-xs font-medium text-[var(--ta-ui-fg)] transition hover:opacity-75"
+              className="flex h-9 items-center gap-1.5 px-1.5 text-xs font-medium text-[var(--ta-ui-fg)] transition hover:opacity-75 sm:px-2"
               aria-label="Account"
             >
               <User className="h-4 w-4" />
               <span className="hidden lg:inline">{user ? user.name : "Sign in"}</span>
             </button>
 
-            <ThemeToggleButton />
+            <div className="hidden md:flex">
+              <ThemeToggleButton />
+            </div>
 
             <button
               type="button"
               onClick={openBag}
-              className="flex h-9 items-center gap-1.5 px-2 text-xs font-medium uppercase tracking-wider text-[var(--ta-ui-fg)] transition hover:opacity-75"
+              className="flex h-9 items-center gap-1 px-1.5 text-xs font-medium uppercase tracking-wider text-[var(--ta-ui-fg)] transition hover:opacity-75 sm:px-2"
               aria-label="Shopping bag"
             >
               <ShoppingBag className="h-4 w-4" />
@@ -113,10 +115,21 @@ export function Navbar() {
           </div>
         </div>
 
-        {/* Mobile Drawer */}
+        {/* Mobile Hamburger Drawer (holds Nav + Search + Wishlist + Theme) */}
         {mobileMenuOpen && (
           <div className="border-t border-[var(--ta-ui-border)] bg-[var(--ta-ui-bg)] px-4 py-4 md:hidden">
             <div className="flex flex-col space-y-1 text-sm font-medium">
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  setSearchOpen(true);
+                }}
+                className="flex items-center gap-2 py-2.5 text-left"
+              >
+                <Search className="h-4 w-4" />
+                <span>Search</span>
+              </button>
               <Link href="/men" onClick={() => setMobileMenuOpen(false)} className="py-2.5">
                 Men
               </Link>
@@ -129,9 +142,14 @@ export function Navbar() {
               <Link href="/reels" onClick={() => setMobileMenuOpen(false)} className="py-2.5">
                 Reels
               </Link>
-              <Link href="/wishlist" onClick={() => setMobileMenuOpen(false)} className="py-2.5">
-                Wishlist
+              <Link href="/wishlist" onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-2 py-2.5">
+                <Heart className={`h-4 w-4 ${wishlistCount > 0 ? "fill-[#E86870] text-[#E86870]" : ""}`} />
+                <span>Wishlist {wishlistCount > 0 ? `(${wishlistCount})` : ""}</span>
               </Link>
+              <div className="flex items-center justify-between pt-2">
+                <span className="text-xs text-[var(--ta-ui-muted)]">Appearance</span>
+                <ThemeToggleButton />
+              </div>
             </div>
           </div>
         )}
