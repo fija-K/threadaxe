@@ -69,12 +69,12 @@ export function Navbar() {
             />
           </Link>
 
-          {/* Right: Utility Actions */}
-          <div className="flex items-center justify-end gap-1 sm:gap-3 md:flex-1">
+          {/* Right: Utility Actions (Mobile: ONLY User & Cart; Desktop: Search, Wishlist, User, Theme, Cart) */}
+          <div className="flex items-center justify-end gap-2 sm:gap-3 md:flex-1">
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
-              className="flex h-8 w-8 items-center justify-center text-xs font-medium text-[var(--ta-ui-fg)] transition hover:opacity-75 sm:w-auto sm:px-2"
+              className="hidden h-9 items-center gap-1.5 px-2 text-xs font-medium text-[var(--ta-ui-fg)] transition hover:opacity-75 md:flex"
               aria-label="Search products"
             >
               <Search className="h-4 w-4" />
@@ -82,7 +82,7 @@ export function Navbar() {
 
             <Link
               href="/wishlist"
-              className="relative flex h-8 items-center gap-1 px-1.5 text-xs font-medium text-[var(--ta-ui-fg)] transition hover:opacity-75 sm:px-2"
+              className="relative hidden h-9 items-center gap-1 px-2 text-xs font-medium text-[var(--ta-ui-fg)] transition hover:opacity-75 md:flex"
               aria-label="Wishlist"
             >
               <Heart className={`h-4 w-4 ${wishlistCount > 0 ? "fill-[#E86870] text-[#E86870]" : ""}`} />
@@ -92,20 +92,21 @@ export function Navbar() {
             <button
               type="button"
               onClick={() => setSignInOpen(true)}
-              className="flex h-8 items-center gap-1.5 px-1.5 text-xs font-medium text-[var(--ta-ui-fg)] transition hover:opacity-75 sm:px-2"
+              className="flex h-9 items-center gap-1.5 px-1.5 text-xs font-medium text-[var(--ta-ui-fg)] transition hover:opacity-75 sm:px-2"
               aria-label="Account"
             >
               <User className="h-4 w-4" />
               <span className="hidden lg:inline">{user ? user.name : "Sign in"}</span>
             </button>
 
-            <ThemeToggleButton />
+            <div className="hidden md:flex">
+              <ThemeToggleButton />
+            </div>
 
-            {/* Desktop Bag (Mobile has Bag in bottom dock) */}
             <button
               type="button"
               onClick={openBag}
-              className="hidden h-9 items-center gap-1.5 px-2 text-xs font-medium uppercase tracking-wider text-[var(--ta-ui-fg)] transition hover:opacity-75 md:flex"
+              className="flex h-9 items-center gap-1 px-1.5 text-xs font-medium uppercase tracking-wider text-[var(--ta-ui-fg)] transition hover:opacity-75 sm:px-2"
               aria-label="Shopping bag"
             >
               <ShoppingBag className="h-4 w-4" />
@@ -114,10 +115,21 @@ export function Navbar() {
           </div>
         </div>
 
-        {/* Mobile Drawer */}
+        {/* Mobile Hamburger Drawer (holds Nav + Search + Wishlist + Theme) */}
         {mobileMenuOpen && (
           <div className="border-t border-[var(--ta-ui-border)] bg-[var(--ta-ui-bg)] px-4 py-4 md:hidden">
             <div className="flex flex-col space-y-1 text-sm font-medium">
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  setSearchOpen(true);
+                }}
+                className="flex items-center gap-2 py-2.5 text-left"
+              >
+                <Search className="h-4 w-4" />
+                <span>Search</span>
+              </button>
               <Link href="/men" onClick={() => setMobileMenuOpen(false)} className="py-2.5">
                 Men
               </Link>
@@ -130,9 +142,14 @@ export function Navbar() {
               <Link href="/reels" onClick={() => setMobileMenuOpen(false)} className="py-2.5">
                 Reels
               </Link>
-              <Link href="/wishlist" onClick={() => setMobileMenuOpen(false)} className="py-2.5">
-                Wishlist
+              <Link href="/wishlist" onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-2 py-2.5">
+                <Heart className={`h-4 w-4 ${wishlistCount > 0 ? "fill-[#E86870] text-[#E86870]" : ""}`} />
+                <span>Wishlist {wishlistCount > 0 ? `(${wishlistCount})` : ""}</span>
               </Link>
+              <div className="flex items-center justify-between pt-2">
+                <span className="text-xs text-[var(--ta-ui-muted)]">Appearance</span>
+                <ThemeToggleButton />
+              </div>
             </div>
           </div>
         )}
