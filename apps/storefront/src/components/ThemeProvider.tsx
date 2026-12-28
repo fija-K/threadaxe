@@ -51,11 +51,11 @@ export function ThemeToggleButton() {
     <button
       type="button"
       onClick={toggleTheme}
-      className="flex items-center gap-1.5 border border-[#3F3F46] px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-[#F3F0E9] transition hover:border-[#F3F0E9]"
+      className="flex h-9 items-center gap-1.5 px-2 text-xs font-medium text-[var(--ta-ui-fg)] transition hover:opacity-75"
       aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
     >
-      {theme === "dark" ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
-      <span className="hidden sm:inline">{theme === "dark" ? "LIGHT" : "DARK"}</span>
+      {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+      <span className="hidden sm:inline">{theme === "dark" ? "Light" : "Dark"}</span>
     </button>
   );
 }

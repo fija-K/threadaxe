@@ -7,11 +7,11 @@ import { ProductCard } from "@/src/components/ProductCard";
 import { useProducts } from "@/src/hooks/use-catalog";
 
 const OFFER_GROUPS: { tag: "ALL" | OfferHashtag; label: string; desc: string }[] = [
-  { tag: "BOGO", label: "BUY 1 GET 1 FREE", desc: "BUY 1 GET 1 FREE ON SELECTED TEES & KNITS" },
-  { tag: "60OFF", label: "50% – 60% OFF", desc: "FLAT 50% TO 60% OFF WINTER & MESH DROPS" },
-  { tag: "THREAD10", label: "EXTRA 10% OFF", desc: "USE CODE THREAD10 AT CHECKOUT" },
-  { tag: "PREPAID5", label: "+5% PREPAID", desc: "INSTANT 5% OFF ON PREPAID UPI ORDERS" },
-  { tag: "ALL", label: "ALL OFFERS", desc: "ALL ACTIVE DROP 01 DEALS" },
+  { tag: "BOGO", label: "Buy 1 Get 1 Free", desc: "Buy 1 Get 1 Free on selected tees & knits" },
+  { tag: "60OFF", label: "50% – 60% Off", desc: "Flat 50% to 60% off winter & mesh drops" },
+  { tag: "THREAD10", label: "Extra 10% Off", desc: "Use code THREAD10 at checkout" },
+  { tag: "PREPAID5", label: "+5% Prepaid", desc: "Instant 5% off on prepaid UPI orders" },
+  { tag: "ALL", label: "All Offers", desc: "All active Drop 01 deals" },
 ];
 
 function OffersContent() {
@@ -33,30 +33,27 @@ function OffersContent() {
   );
 
   return (
-    <div className="mx-auto max-w-[1440px] px-4 py-10 sm:px-6">
-      <div className="border-b border-[#27272A] pb-6">
-        <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#E86870]">
-          THREADAXE // OFFER COLLECTION
+    <div className="mx-auto max-w-[1440px] px-4 py-12 sm:px-6">
+      <div className="pb-6">
+        <p className="text-xs font-medium uppercase tracking-[0.16em] text-[var(--ta-ui-muted)]">
+          Offer Collection
         </p>
-        <h1 className="mt-2 font-display text-4xl font-black uppercase sm:text-5xl">
+        <h1 className="mt-2 font-display text-4xl font-bold tracking-tight sm:text-5xl">
           {activeMeta.label}
         </h1>
-        <p className="mt-2 font-mono text-xs uppercase tracking-[0.16em] text-[#A1A1AA]">
-          {activeMeta.desc}
-        </p>
+        <p className="mt-2 text-sm text-[var(--ta-ui-muted)]">{activeMeta.desc}</p>
       </div>
 
-      {/* Offer Group Pills */}
-      <div className="mt-6 flex flex-wrap gap-2 font-mono text-[11px] uppercase">
+      <div className="mt-4 flex flex-wrap gap-2 text-xs font-medium">
         {OFFER_GROUPS.map((t) => (
           <button
             key={t.tag}
             type="button"
             onClick={() => router.push(`/offers?tag=${t.tag}`)}
-            className={`border px-3.5 py-2 transition ${
+            className={`px-4 py-2 transition ${
               activeTag === t.tag
-                ? "border-[#F3F0E9] bg-[#F3F0E9] font-bold text-[#060708]"
-                : "border-[#27272A] text-[#D4D4D8] hover:border-[#F3F0E9]"
+                ? "bg-[var(--ta-ui-invert-bg)] text-[var(--ta-ui-invert-fg)]"
+                : "bg-[var(--ta-ui-surface)] text-[var(--ta-ui-fg)] hover:opacity-80"
             }`}
           >
             {t.label}
@@ -64,8 +61,7 @@ function OffersContent() {
         ))}
       </div>
 
-      {/* Matching Product Cards */}
-      <div className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4">
+      <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-4">
         {matchingProducts.map((product) => (
           <ProductCard key={product.id} product={product} />
         ))}
@@ -78,8 +74,8 @@ export default function OffersPage() {
   return (
     <Suspense
       fallback={
-        <div className="mx-auto max-w-[1440px] px-4 py-10 font-mono text-xs uppercase text-[#A1A1AA]">
-          LOADING OFFER...
+        <div className="mx-auto max-w-[1440px] px-4 py-12 text-xs text-[var(--ta-ui-muted)]">
+          Loading offer...
         </div>
       }
     >

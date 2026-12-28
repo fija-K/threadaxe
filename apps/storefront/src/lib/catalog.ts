@@ -3,6 +3,7 @@ import type { CybersigilId } from "./cybersigil-art";
 export type GarmentSize = "S" | "M" | "L" | "XL";
 export type GenderFit = "UNISEX" | "WOMEN" | "MEN";
 export type GarmentCategory = "TEES" | "HOODIES" | "KNITS" | "DRESSES";
+export type GarmentColor = "Black" | "Charcoal" | "Bone" | "White";
 export type OfferHashtag = "BOGO" | "60OFF" | "THREAD10" | "PREPAID5";
 export type WardrobeCategoryKey =
   | "ALL"
@@ -37,6 +38,7 @@ export type StorefrontProduct = {
   title: string;
   subtitle: string;
   category: GarmentCategory;
+  color: GarmentColor;
   wardrobeCategory: WardrobeCategoryKey;
   fitTag: string;
   genderTags: GenderFit[];
@@ -139,6 +141,7 @@ export const MOCK_PRODUCTS: StorefrontProduct[] = [
     title: "CHROME TIGER KNIT",
     subtitle: "360 GSM RIBBED • FRAYED HEM",
     category: "KNITS",
+    color: "Charcoal",
     wardrobeCategory: "DISTRESSED_KNITS",
     fitTag: "BOXY DROP-SHOULDER",
     genderTags: ["MEN", "UNISEX"],
@@ -177,6 +180,7 @@ export const MOCK_PRODUCTS: StorefrontProduct[] = [
     title: "BONE CROSS WAFFLE",
     subtitle: "340 GSM WAFFLE • AIRBRUSH CROSS",
     category: "KNITS",
+    color: "Bone",
     wardrobeCategory: "SKULL_SIGIL",
     fitTag: "UNISEX OVERSIZED",
     genderTags: ["MEN", "UNISEX"],
@@ -213,6 +217,7 @@ export const MOCK_PRODUCTS: StorefrontProduct[] = [
     title: "SKULL HELMET KNIT",
     subtitle: "360 GSM RIBBED • RED SCRIPT",
     category: "KNITS",
+    color: "Black",
     wardrobeCategory: "SKULL_SIGIL",
     fitTag: "BOXY DROP-SHOULDER",
     genderTags: ["MEN", "UNISEX"],
@@ -250,6 +255,7 @@ export const MOCK_PRODUCTS: StorefrontProduct[] = [
     title: "CRIMSON EYES KNIT",
     subtitle: "380 GSM HEAVY KNIT • MINIMAL",
     category: "HOODIES",
+    color: "Black",
     wardrobeCategory: "CYBERSIGIL_HOODIES",
     fitTag: "UNISEX OVERSIZED",
     genderTags: ["MEN"],
@@ -283,6 +289,7 @@ export const MOCK_PRODUCTS: StorefrontProduct[] = [
     title: "X-RAY SKELETON DRESS",
     subtitle: "SHEER MESH • RIBBED PRINT",
     category: "DRESSES",
+    color: "Black",
     wardrobeCategory: "MINI_DRESSES",
     fitTag: "BODYCON MINI",
     genderTags: ["WOMEN"],
@@ -321,6 +328,7 @@ export const MOCK_PRODUCTS: StorefrontProduct[] = [
     title: "STUDDED SKULL V-NECK",
     subtitle: "240 GSM JERSEY • METAL CLASP",
     category: "TEES",
+    color: "Black",
     wardrobeCategory: "STUDDED_TEES",
     fitTag: "Y2K FITTED GRUNGE",
     genderTags: ["WOMEN"],
@@ -359,6 +367,7 @@ export const MOCK_PRODUCTS: StorefrontProduct[] = [
     title: "SWAG STAR BABY TEE",
     subtitle: "240 GSM STRETCH • GLITTER STAR",
     category: "TEES",
+    color: "White",
     wardrobeCategory: "BABY_TEES",
     fitTag: "CROPPED BABY FIT",
     genderTags: ["WOMEN"],
@@ -395,6 +404,7 @@ export const MOCK_PRODUCTS: StorefrontProduct[] = [
     title: "CYBERSIGIL HOODIE",
     subtitle: "380 GSM FLEECE • MATTE DTF",
     category: "HOODIES",
+    color: "Black",
     wardrobeCategory: "CYBERSIGIL_HOODIES",
     fitTag: "UNISEX OVERSIZED",
     genderTags: ["WOMEN"],
