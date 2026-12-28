@@ -24,55 +24,51 @@ export function SignInModal({ isOpen, onClose }: Props) {
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4">
-      <div className="w-full max-w-md border border-[#F3F0E9] bg-[#060708] p-6 text-[#F3F0E9]">
-        <div className="flex items-center justify-between border-b border-[#27272A] pb-3">
-          <span className="font-mono text-xs uppercase tracking-[0.2em]">
-            THREADAXE // MEMBER ACCESS
-          </span>
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4">
+      <div className="w-full max-w-md bg-[var(--ta-ui-surface)] p-6 text-[var(--ta-ui-fg)] shadow-2xl">
+        <div className="flex items-center justify-between pb-4">
+          <span className="font-display text-lg font-semibold">ThreadAxe Account</span>
           <button
             type="button"
             onClick={onClose}
-            className="border border-[#3F3F46] p-1 hover:border-[#F3F0E9]"
+            className="p-1 text-[var(--ta-ui-muted)] hover:text-[var(--ta-ui-fg)]"
             aria-label="Close sign in"
           >
-            <X className="h-4 w-4" />
+            <X className="h-5 w-5" />
           </button>
         </div>
 
         {user ? (
-          <div className="mt-5 space-y-4">
-            <p className="font-mono text-xs uppercase text-[#70C99C]">
-              SIGNED IN AS {user.name}
-            </p>
-            <p className="font-mono text-xs text-[#A1A1AA]">{user.email}</p>
+          <div className="space-y-4">
+            <p className="text-sm font-medium">Signed in as {user.name}</p>
+            <p className="text-xs text-[var(--ta-ui-muted)]">{user.email}</p>
             <button
               type="button"
               onClick={() => {
                 signOut();
                 onClose();
               }}
-              className="w-full border border-[#F3F0E9] py-3 font-mono text-xs uppercase tracking-[0.18em] hover:bg-[#F3F0E9] hover:text-[#060708]"
+              className="w-full border border-[var(--ta-ui-border)] py-3 text-xs font-semibold uppercase tracking-wider transition hover:bg-[var(--ta-ui-invert-bg)] hover:text-[var(--ta-ui-invert-fg)]"
             >
-              SIGN OUT
+              Sign out
             </button>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="mt-5 space-y-4">
+          <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="block font-mono text-[10px] uppercase tracking-[0.16em] text-[#A1A1AA]">
-                YOUR NAME
+              <label className="block text-xs font-medium text-[var(--ta-ui-muted)]">
+                Name
               </label>
               <input
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                placeholder="FIJA KHAN"
-                className="mt-1.5 w-full border border-[#3F3F46] bg-[#101010] px-3 py-2.5 font-mono text-xs text-[#F3F0E9] outline-none focus:border-[#F3F0E9]"
+                placeholder="Fija Khan"
+                className="mt-1.5 w-full border border-[var(--ta-ui-border)] bg-[var(--ta-ui-bg)] px-3 py-2.5 text-sm outline-none"
               />
             </div>
             <div>
-              <label className="block font-mono text-[10px] uppercase tracking-[0.16em] text-[#A1A1AA]">
-                EMAIL ADDRESS
+              <label className="block text-xs font-medium text-[var(--ta-ui-muted)]">
+                Email address
               </label>
               <input
                 required
@@ -80,14 +76,14 @@ export function SignInModal({ isOpen, onClose }: Props) {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@threadaxe.com"
-                className="mt-1.5 w-full border border-[#3F3F46] bg-[#101010] px-3 py-2.5 font-mono text-xs text-[#F3F0E9] outline-none focus:border-[#F3F0E9]"
+                className="mt-1.5 w-full border border-[var(--ta-ui-border)] bg-[var(--ta-ui-bg)] px-3 py-2.5 text-sm outline-none"
               />
             </div>
             <button
               type="submit"
-              className="w-full bg-[#F3F0E9] py-3 font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#060708] hover:bg-white"
+              className="w-full bg-[var(--ta-ui-invert-bg)] py-3 text-xs font-semibold uppercase tracking-wider text-[var(--ta-ui-invert-fg)]"
             >
-              ENTER THREADAXE CLUB
+              Sign in
             </button>
           </form>
         )}

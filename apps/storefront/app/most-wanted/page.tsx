@@ -13,32 +13,31 @@ export default function MostWantedPage() {
   );
 
   return (
-    <div className="mx-auto max-w-[1440px] px-4 py-10 sm:px-6">
-      <div className="border-b border-[#27272A] pb-6">
-        <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#E86870]">
-          THREADAXE // TOP RATED &amp; VERIFIED REVIEWS
+    <div className="mx-auto max-w-[1440px] px-4 py-12 sm:px-6">
+      <div className="pb-8">
+        <p className="text-xs font-medium uppercase tracking-[0.16em] text-[var(--ta-ui-muted)]">
+          Top Rated &amp; Verified Reviews
         </p>
-        <h1 className="mt-2 font-display text-4xl font-black uppercase sm:text-5xl">
-          MOST WANTED
+        <h1 className="mt-2 font-display text-4xl font-bold tracking-tight sm:text-5xl">
+          Most Wanted
         </h1>
-        <p className="mt-2 font-mono text-xs uppercase tracking-[0.16em] text-[#A1A1AA]">
-          OUR HIGHEST-RATED PIECES RANKED BY CUSTOMER STARS &amp; FIT REVIEWS
-        </p>
       </div>
 
-      <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-1 gap-x-4 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
         {topRated.map((product) => (
           <div key={product.id} className="flex flex-col">
             <ProductCard product={product} />
-            <div className="border border-t-0 border-[#27272A] bg-[#101010] p-3">
-              <div className="flex items-center justify-between font-mono text-[11px]">
-                <span className="flex items-center gap-1 font-bold text-[#F3F0E9]">
-                  <Star className="h-3.5 w-3.5 fill-current text-[#E8BD68]" />
-                  {product.rating.toFixed(1)} / 5.0
+            <div className="mt-3 bg-[var(--ta-ui-surface)] p-3.5">
+              <div className="flex items-center justify-between text-xs">
+                <span className="flex items-center gap-1 font-semibold">
+                  <Star className="h-3.5 w-3.5 fill-[#E8BD68] text-[#E8BD68]" />
+                  {product.rating.toFixed(1)}
                 </span>
-                <span className="text-[#A1A1AA]">{product.reviewCount} REVIEWS</span>
+                <span className="text-[var(--ta-ui-muted)]">
+                  {product.reviewCount} reviews
+                </span>
               </div>
-              <p className="mt-1.5 text-xs italic text-[#D4D4D8]">
+              <p className="mt-1.5 text-xs text-[var(--ta-ui-muted)]">
                 &ldquo;{product.topReview}&rdquo;
               </p>
             </div>

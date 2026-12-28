@@ -27,47 +27,49 @@ export default function MenPage() {
 
   return (
     <div className="pb-16">
-      {/* ================= 1. TOP CAMPAIGN WITH OFFER (UNCROPPED 3:4 SPLIT) ================= */}
-      <section className="border-b border-[#27272A] bg-black">
+      {/* Top Campaign with Offer */}
+      <section className="bg-black text-white">
         <div className="mx-auto grid max-w-[1440px] items-center md:grid-cols-12">
-          <div className="flex justify-center bg-black md:col-span-6">
+          <div className="flex justify-center md:col-span-6">
             <img
               src="/images/posters/poster-4-male-tiger-hero.jpg"
-              alt="Men Collection Offer"
-              className="max-h-[700px] w-auto object-contain"
+              alt="Men Collection"
+              className="max-h-[680px] w-auto object-contain"
             />
           </div>
-          <div className="p-6 sm:p-10 md:col-span-6">
+          <div className="p-6 sm:p-12 md:col-span-6">
             <Link
               href="/offers?tag=BOGO"
-              className="inline-block bg-[#F3F0E9] px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#060708]"
+              className="inline-block bg-white px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-black"
             >
-              #BOGO // BUY 1 GET 1 FREE
+              Buy 1 Get 1 Free &middot; Up to 60% Off
             </Link>
-            <h1 className="mt-4 font-display text-4xl font-black uppercase tracking-tight text-white sm:text-6xl">
-              MEN // DARK KNITS &amp; DROP TEES
+            <h1 className="mt-4 font-display text-4xl font-bold tracking-tight sm:text-6xl">
+              Men&apos;s Collection
             </h1>
-            <p className="mt-3 font-mono text-xs uppercase tracking-[0.18em] text-[#D4D4D8]">
-              UP TO 60% OFF • USE CODE: THREAD10 • SELECT A WARDROBE PIECE BELOW
+            <p className="mt-3 text-sm text-zinc-300">
+              Distressed ribbed knits, heavyweight tees, and oversized hoodies. Select a look below to shop.
             </p>
           </div>
         </div>
       </section>
 
-      {/* ================= 2. SCROLLABLE MEN WARDROBE ================= */}
-      <section className="border-b border-[#27272A] bg-black text-white">
-        <div className="flex items-center justify-between border-b border-[#27272A] px-4 py-3 font-mono text-[11px] font-bold uppercase tracking-[0.24em] sm:px-6">
-          <span>MOST WANTED // CLICK WARDROBE TO SHOP</span>
+      {/* Scrollable Men Wardrobe */}
+      <section className="bg-black text-white">
+        <div className="mx-auto flex max-w-[1440px] items-center justify-between px-4 py-4 sm:px-6">
+          <span className="text-xs font-semibold uppercase tracking-[0.16em]">
+            Most Wanted Wardrobe
+          </span>
           <button
             type="button"
             onClick={() => setSelectedWardrobe("ALL")}
-            className="text-[10px] underline"
+            className="text-xs uppercase tracking-wider text-zinc-300 underline hover:text-white"
           >
-            VIEW ALL MEN
+            View all
           </button>
         </div>
 
-        <div className="mx-auto flex max-w-[1440px] gap-6 overflow-x-auto px-4 py-8 sm:px-6">
+        <div className="mx-auto flex max-w-[1440px] gap-6 overflow-x-auto px-4 pb-10 pt-2 sm:px-6">
           {menWardrobeList.map((item) => {
             const isSelected = selectedWardrobe === item.key;
             return (
@@ -75,14 +77,10 @@ export default function MenPage() {
                 key={`men_${item.key}`}
                 type="button"
                 onClick={() =>
-                  setSelectedWardrobe((prev) =>
-                    prev === item.key ? "ALL" : item.key
-                  )
+                  setSelectedWardrobe((prev) => (prev === item.key ? "ALL" : item.key))
                 }
-                className={`group flex w-48 shrink-0 flex-col items-center border p-2 text-center transition sm:w-56 ${
-                  isSelected
-                    ? "border-white bg-[#141416]"
-                    : "border-transparent hover:border-[#3F3F46]"
+                className={`group flex w-48 shrink-0 flex-col items-center p-2 text-center transition sm:w-56 ${
+                  isSelected ? "bg-[#141416] ring-1 ring-white/40" : "hover:opacity-90"
                 }`}
               >
                 <div className="aspect-[3/4] w-full overflow-hidden bg-black">
@@ -92,11 +90,8 @@ export default function MenPage() {
                     className="h-full w-full object-cover object-top transition duration-300 group-hover:scale-105"
                   />
                 </div>
-                <span className="mt-3 font-display text-sm font-bold uppercase tracking-wider text-white">
+                <span className="mt-3 font-display text-sm font-semibold uppercase tracking-wide text-white">
                   {item.label}
-                </span>
-                <span className="mt-0.5 font-mono text-[9px] uppercase tracking-[0.16em] text-[#A1A1AA]">
-                  {item.subtitle}
                 </span>
               </button>
             );
@@ -104,26 +99,24 @@ export default function MenPage() {
         </div>
       </section>
 
-      {/* ================= 3. SIMPLE CARDS WHEN CLICKED ================= */}
+      {/* Simple Cards Revealed on Click */}
       {selectedWardrobe !== null && (
-        <section className="mx-auto max-w-[1440px] border-b border-[#27272A] px-4 py-10 sm:px-6">
+        <section className="mx-auto max-w-[1440px] px-4 py-12 sm:px-6">
           <div className="mb-6 flex items-center justify-between">
-            <h2 className="font-mono text-xs uppercase tracking-[0.2em] text-[#F3F0E9]">
-              MEN //{" "}
+            <h2 className="font-display text-xl font-bold">
               {selectedWardrobe === "ALL"
-                ? "ALL PIECES"
-                : selectedWardrobe.replace("_", " ")}{" "}
-              [{visibleProducts.length}]
+                ? "All Men's Pieces"
+                : selectedWardrobe.replace("_", " ")}
             </h2>
             <button
               type="button"
               onClick={() => setSelectedWardrobe(null)}
-              className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#A1A1AA] underline"
+              className="text-xs text-[var(--ta-ui-muted)] underline"
             >
-              HIDE CARDS
+              Close
             </button>
           </div>
-          <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+          <div className="grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-4">
             {visibleProducts.map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}
@@ -131,31 +124,28 @@ export default function MenPage() {
         </section>
       )}
 
-      {/* ================= 4. SECOND CLOSING CAMPAIGN (UNCROPPED) ================= */}
+      {/* Closing Campaign */}
       <section className="mx-auto max-w-[1440px] px-4 pt-10 sm:px-6">
         <Link
           href="/product/feverstar-skull-helmet-knit"
-          className="group grid items-center overflow-hidden border border-[#27272A] bg-black md:grid-cols-12"
+          className="group grid items-center overflow-hidden bg-black text-white md:grid-cols-12"
         >
-          <div className="p-6 sm:p-10 md:col-span-6">
-            <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#E86870]">
-              360 GSM RIBBED // RAW FRAYED HEM
+          <div className="p-8 sm:p-12 md:col-span-6">
+            <p className="text-xs font-medium uppercase tracking-widest text-zinc-400">
+              360 GSM Ribbed Knit
             </p>
-            <h3 className="mt-2 font-display text-3xl font-black uppercase text-white sm:text-5xl">
-              SKULL HELMET KNIT
+            <h3 className="mt-2 font-display text-3xl font-bold tracking-tight sm:text-5xl">
+              Skull Helmet Knit
             </h3>
-            <p className="mt-3 font-mono text-xs uppercase tracking-[0.16em] text-[#A1A1AA]">
-              ELIGIBLE FOR #BOGO &amp; #THREAD10
-            </p>
-            <span className="mt-6 inline-block bg-white px-5 py-2.5 font-mono text-xs font-bold uppercase tracking-[0.16em] text-black">
-              SHOP NOW -&gt;
+            <span className="mt-6 inline-block bg-white px-6 py-2.5 text-xs font-semibold uppercase tracking-wider text-black">
+              Shop now
             </span>
           </div>
-          <div className="flex justify-center bg-black md:col-span-6">
+          <div className="flex justify-center md:col-span-6">
             <img
               src="/images/posters/poster-6-male-skull-campaign.jpg"
-              alt="Skull Helmet Knit Campaign"
-              className="max-h-[640px] w-auto object-contain transition duration-500 group-hover:scale-[1.02]"
+              alt="Skull Helmet Knit"
+              className="max-h-[620px] w-auto object-contain transition duration-500 group-hover:scale-[1.02]"
             />
           </div>
         </Link>

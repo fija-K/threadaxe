@@ -43,12 +43,11 @@ export function BagDrawer() {
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-end bg-black/75">
-      <div className="flex h-full w-full max-w-md flex-col border-l border-[#27272A] bg-[#060708] text-[#F3F0E9]">
-        {/* Header */}
-        <div className="flex items-center justify-between border-b border-[#27272A] px-5 py-4">
-          <span className="font-mono text-xs uppercase tracking-[0.2em]">
-            BAG // [{totalQty} ITEMS]
+    <div className="fixed inset-0 z-50 flex justify-end bg-black/70">
+      <div className="flex h-full w-full max-w-md flex-col bg-[var(--ta-ui-bg)] text-[var(--ta-ui-fg)] shadow-2xl">
+        <div className="flex items-center justify-between border-b border-[var(--ta-ui-border)] px-5 py-4">
+          <span className="font-display text-base font-semibold">
+            Bag ({totalQty})
           </span>
           <button
             type="button"
@@ -56,35 +55,31 @@ export function BagDrawer() {
               setOrderPlacedId(null);
               closeBag();
             }}
-            className="border border-[#27272A] p-1.5 hover:border-[#F3F0E9]"
+            className="p-1 text-[var(--ta-ui-muted)] hover:text-[var(--ta-ui-fg)]"
             aria-label="Close bag"
           >
-            <X className="h-4 w-4" />
+            <X className="h-5 w-5" />
           </button>
         </div>
 
-        {/* Body */}
         <div className="flex-1 overflow-y-auto p-5">
           {orderPlacedId ? (
-            <div className="border border-[#F3F0E9] p-5">
-              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#A1A1AA]">
-                MOCK ORDER CONFIRMED // PRE-API
+            <div className="bg-[var(--ta-ui-surface)] p-6">
+              <p className="text-xs font-medium uppercase tracking-wider text-[#70C99C]">
+                Order Confirmed
               </p>
-              <h3 className="mt-2 font-display text-2xl font-bold uppercase">
-                ORDER {orderPlacedId}
+              <h3 className="mt-2 font-display text-2xl font-bold">
+                Order {orderPlacedId}
               </h3>
-              <p className="mt-2 font-mono text-xs text-[#D4D4D8]">
-                Demo checkout recorded locally. Live Razorpay &amp; Shiprocket integration connects
-                once Ahaitsham ships /api/v1/checkout.
+              <p className="mt-2 text-sm text-[var(--ta-ui-muted)]">
+                Your order summary has been saved locally.
               </p>
             </div>
           ) : items.length === 0 ? (
-            <div className="border border-[#27272A] p-6 text-center">
-              <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#A1A1AA]">
-                YOUR BAG IS EMPTY
-              </p>
-              <p className="mt-2 text-xs text-[#71717A]">
-                Add 2+ pieces for 10% Bundle Off, or 3+ pieces for 15% Off.
+            <div className="bg-[var(--ta-ui-surface)] p-8 text-center">
+              <p className="text-sm font-medium">Your bag is empty</p>
+              <p className="mt-2 text-xs text-[var(--ta-ui-muted)]">
+                Add 2+ pieces for 10% bundle savings, or 3+ for 15% off.
               </p>
             </div>
           ) : (
@@ -92,77 +87,74 @@ export function BagDrawer() {
               {items.map((item) => (
                 <div
                   key={item.key}
-                  className="flex items-start justify-between gap-3 border border-[#27272A] p-3"
+                  className="flex items-start justify-between gap-3 bg-[var(--ta-ui-surface)] p-4"
                 >
                   <div>
-                    <p className="font-mono text-[10px] uppercase tracking-wider text-[#A1A1AA]">
-                      {item.sku} • SIZE {item.size}
-                    </p>
-                    <p className="mt-1 font-display text-sm font-bold uppercase">{item.title}</p>
+                    <p className="text-xs text-[var(--ta-ui-muted)]">Size {item.size}</p>
+                    <p className="mt-0.5 font-display text-sm font-semibold">{item.title}</p>
                     {item.customDetails && (
-                      <p className="mt-1 font-mono text-[10px] text-[#D4D4D8]">
+                      <p className="mt-1 text-xs text-[var(--ta-ui-muted)]">
                         {item.customDetails}
                       </p>
                     )}
-                    <div className="mt-2 flex items-center gap-2">
+                    <div className="mt-3 flex items-center gap-3">
                       <button
                         type="button"
                         onClick={() => updateQty(item.key, -1)}
-                        className="h-6 w-6 border border-[#3F3F46] font-mono text-xs hover:border-[#F3F0E9]"
+                        className="h-7 w-7 border border-[var(--ta-ui-border)] text-xs"
                       >
                         -
                       </button>
-                      <span className="font-mono text-xs">{item.qty}</span>
+                      <span className="text-xs font-medium">{item.qty}</span>
                       <button
                         type="button"
                         onClick={() => updateQty(item.key, 1)}
-                        className="h-6 w-6 border border-[#3F3F46] font-mono text-xs hover:border-[#F3F0E9]"
+                        className="h-7 w-7 border border-[var(--ta-ui-border)] text-xs"
                       >
                         +
                       </button>
                       <button
                         type="button"
                         onClick={() => removeItem(item.key)}
-                        className="ml-2 font-mono text-[10px] uppercase text-[#71717A] underline hover:text-[#F3F0E9]"
+                        className="ml-2 text-xs text-[var(--ta-ui-muted)] underline hover:text-[var(--ta-ui-fg)]"
                       >
-                        REMOVE
+                        Remove
                       </button>
                     </div>
                   </div>
-                  <span className="font-mono text-xs font-semibold">
+                  <span className="text-sm font-medium">
                     {formatInrFromPaise(item.unitPricePaise * item.qty)}
                   </span>
                 </div>
               ))}
 
-              {/* Coupon & Prepaid Toggle */}
-              <div className="border border-[#27272A] p-3">
-                <label className="block font-mono text-[10px] uppercase tracking-[0.16em] text-[#A1A1AA]">
-                  COUPON CODE (TRY: THREAD10)
+              <div className="bg-[var(--ta-ui-surface)] p-4">
+                <label className="block text-xs font-medium text-[var(--ta-ui-muted)]">
+                  Promo code (try THREAD10)
                 </label>
                 <div className="mt-2 flex gap-2">
                   <input
                     value={couponInput}
                     onChange={(e) => setCouponInput(e.target.value)}
                     placeholder="THREAD10"
-                    className="flex-1 border border-[#3F3F46] bg-[#101010] px-3 py-1.5 font-mono text-xs uppercase text-[#F3F0E9] outline-none focus:border-[#F3F0E9]"
+                    className="flex-1 border border-[var(--ta-ui-border)] bg-[var(--ta-ui-bg)] px-3 py-2 text-xs uppercase outline-none"
                   />
                   <button
                     type="button"
                     onClick={() => setCouponCode(couponInput)}
-                    className="border border-[#F3F0E9] px-3 py-1.5 font-mono text-xs uppercase hover:bg-[#F3F0E9] hover:text-[#060708]"
+                    className="bg-[var(--ta-ui-invert-bg)] px-4 py-2 text-xs font-medium text-[var(--ta-ui-invert-fg)]"
                   >
-                    APPLY
+                    Apply
                   </button>
                 </div>
 
-                <label className="mt-3 flex cursor-pointer items-center justify-between border-t border-[#27272A] pt-3 font-mono text-[11px] uppercase">
-                  <span>PREPAID UPI BONUS (-5% OFF)</span>
+                <label className="mt-3 flex cursor-pointer items-center justify-between pt-3 text-xs">
+                  <span>Prepaid UPI bonus (-5% off)</span>
                   <input
                     type="checkbox"
                     checked={prepaidSelected}
                     onChange={(e) => setPrepaidSelected(e.target.checked)}
-                    className="h-4 w-4 accent-[#F3F0E9]"
+                    className="h-4 w-4 accent-[var(--ta-ui-fg)]"
                   />
                 </label>
               </div>
@@ -170,34 +162,33 @@ export function BagDrawer() {
           )}
         </div>
 
-        {/* Summary Footer */}
         {items.length > 0 && (
-          <div className="border-t border-[#27272A] p-5">
-            <div className="space-y-1.5 font-mono text-xs">
-              <div className="flex justify-between text-[#A1A1AA]">
-                <span>SUBTOTAL</span>
+          <div className="border-t border-[var(--ta-ui-border)] p-5">
+            <div className="space-y-1.5 text-xs">
+              <div className="flex justify-between text-[var(--ta-ui-muted)]">
+                <span>Subtotal</span>
                 <span>{formatInrFromPaise(subtotalPaise)}</span>
               </div>
               {bundleDiscountPaise > 0 && (
                 <div className="flex justify-between text-[#70C99C]">
-                  <span>BUNDLE DISCOUNT</span>
+                  <span>Bundle discount</span>
                   <span>-{formatInrFromPaise(bundleDiscountPaise)}</span>
                 </div>
               )}
               {couponDiscountPaise > 0 && (
                 <div className="flex justify-between text-[#70C99C]">
-                  <span>COUPON ({couponCode})</span>
+                  <span>Promo ({couponCode})</span>
                   <span>-{formatInrFromPaise(couponDiscountPaise)}</span>
                 </div>
               )}
               {prepaidDiscountPaise > 0 && (
                 <div className="flex justify-between text-[#70C99C]">
-                  <span>PREPAID BONUS (5%)</span>
+                  <span>Prepaid bonus (5%)</span>
                   <span>-{formatInrFromPaise(prepaidDiscountPaise)}</span>
                 </div>
               )}
-              <div className="flex justify-between border-t border-[#27272A] pt-2 text-sm font-bold text-[#F3F0E9]">
-                <span>TOTAL</span>
+              <div className="flex justify-between pt-2 text-sm font-semibold">
+                <span>Total</span>
                 <span>{formatInrFromPaise(totalPaise)}</span>
               </div>
             </div>
@@ -205,9 +196,9 @@ export function BagDrawer() {
             <button
               type="button"
               onClick={handleCheckout}
-              className="mt-4 w-full bg-[#F3F0E9] py-3 font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#060708] transition hover:bg-white"
+              className="mt-4 w-full bg-[var(--ta-ui-invert-bg)] py-3.5 text-xs font-semibold uppercase tracking-wider text-[var(--ta-ui-invert-fg)]"
             >
-              PROCEED TO PAY [{formatInrFromPaise(totalPaise)}]
+              Checkout &middot; {formatInrFromPaise(totalPaise)}
             </button>
           </div>
         )}
