@@ -3,9 +3,13 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Search, Star, X } from "lucide-react";
+import { Search, SlidersHorizontal, Star, X } from "lucide-react";
 import { formatInrFromPaise } from "@threadaxe/ui";
-import { MOCK_PRODUCTS } from "@/src/lib/catalog";
+import {
+  MOCK_PRODUCTS,
+  type GarmentCategory,
+  type GarmentColor,
+} from "@/src/lib/catalog";
 import { useProducts } from "@/src/hooks/use-catalog";
 
 type Props = {
@@ -13,11 +17,20 @@ type Props = {
   onClose: () => void;
 };
 
+type SortOption = "featured" | "price_asc" | "price_desc" | "top_rated";
+type PriceFilter = "ALL" | "UNDER_1000" | "1000_1500" | "OVER_1500";
+
 const QUICK_TAGS = ["Tiger", "Skeleton", "Hoodie", "Waffle", "Baby Tee"];
 
 export function SearchModal({ isOpen, onClose }: Props) {
   const { data: products = MOCK_PRODUCTS } = useProducts();
   const [query, setQuery] = useState("");
+  const [sortBy, setSortBy] = useState<SortOption>("featured");
+  const [genderFilter, setGenderFilter] = useState<"ALL" | "MEN" | "WOMEN">("ALL");
+  const [categoryFilter, setCategoryFilter] = useState<"ALL" | GarmentCategory>("ALL");
+  const [colorFilter, setColorFilter] = useState<"ALL" | GarmentColor>("ALL");
+  const [priceFilter, setPriceFilter] = useState<PriceFilter>("ALL");
+  const [minRating, setMinRating] = useState<0 | 4.8>(0);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -30,17 +43,66 @@ export function SearchModal({ isOpen, onClose }: Props) {
 
   if (!isOpen) return null;
 
+  function clearAll() {
+    setQuery("");
+    setSortBy("featured");
+    setGenderFilter("ALL");
+    setCategoryFilter("ALL");
+    setColorFilter("ALL");
+    setPriceFilter("ALL");
+    setMinRating(0);
+  }
+
   const q = query.trim().toLowerCase();
-  const matches = q
-    ? products.filter(
-        (p) =>
-          p.title.toLowerCase().includes(q) ||
-          p.subtitle.toLowerCase().includes(q) ||
-          p.category.toLowerCase().includes(q) ||
-          p.fabric.toLowerCase().includes(q) ||
-          p.genderTags.some((g) => g.toLowerCase().includes(q))
-      )
-    : products.slice(0, 4);
+
+  const filtered = products
+    .filter((p) => {
+      const matchQuery =
+        !q ||
+        p.title.toLowerCase().includes(q) ||
+        p.subtitle.toLowerCase().includes(q) ||
+        p.category.toLowerCase().includes(q) ||
+        p.color.toLowerCase().includes(q) ||
+        p.fabric.toLowerCase().includes(q) ||
+        p.genderTags.some((g) => g.toLowerCase().includes(q));
+
+      const matchGender =
+        genderFilter === "ALL" || p.genderTags.includes(genderFilter);
+      const matchCategory =
+        categoryFilter === "ALL" || p.category === categoryFilter;
+      const matchColor = colorFilter === "ALL" || p.color === colorFilter;
+      const priceInr = p.pricePaise / 100;
+      const matchPrice =
+        priceFilter === "ALL" ||
+        (priceFilter === "UNDER_1000" && priceInr < 1000) ||
+        (priceFilter === "1000_1500" && priceInr >= 1000 && priceInr <= 1500) ||
+        (priceFilter === "OVER_1500" && priceInr > 1500);
+      const matchRating = p.rating >= minRating;
+
+      return (
+        matchQuery &&
+        matchGender &&
+        matchCategory &&
+        matchColor &&
+        matchPrice &&
+        matchRating
+      );
+    })
+    .sort((a, b) => {
+      if (sortBy === "price_asc") return a.pricePaise - b.pricePaise;
+      if (sortBy === "price_desc") return b.pricePaise - a.pricePaise;
+      if (sortBy === "top_rated") return b.rating - a.rating || b.reviewCount - a.reviewCount;
+      return 0;
+    });
+
+  const hasActiveFilters =
+    Boolean(q) ||
+    sortBy !== "featured" ||
+    genderFilter !== "ALL" ||
+    categoryFilter !== "ALL" ||
+    colorFilter !== "ALL" ||
+    priceFilter !== "ALL" ||
+    minRating > 0;
 
   return (
     <div className="fixed inset-0 z-50 flex flex-col bg-black/75 backdrop-blur-sm">
@@ -67,29 +129,126 @@ export function SearchModal({ isOpen, onClose }: Props) {
           </div>
 
           {/* Quick Suggestions */}
-          <div className="mt-4 flex flex-wrap items-center gap-2">
-            <span className="text-xs text-[var(--ta-ui-muted)]">Popular:</span>
-            {QUICK_TAGS.map((tag) => (
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-xs text-[var(--ta-ui-muted)]">Popular:</span>
+              {QUICK_TAGS.map((tag) => (
+                <button
+                  key={tag}
+                  type="button"
+                  onClick={() => setQuery(tag)}
+                  className="bg-[var(--ta-ui-surface)] px-3 py-1 text-xs font-medium transition hover:opacity-80"
+                >
+                  {tag}
+                </button>
+              ))}
+            </div>
+
+            {hasActiveFilters && (
               <button
-                key={tag}
                 type="button"
-                onClick={() => setQuery(tag)}
-                className="bg-[var(--ta-ui-surface)] px-3 py-1 text-xs font-medium transition hover:opacity-80"
+                onClick={clearAll}
+                className="text-xs text-[var(--ta-ui-muted)] underline hover:text-[var(--ta-ui-fg)]"
               >
-                {tag}
+                Clear all filters
               </button>
-            ))}
+            )}
+          </div>
+
+          {/* E-Commerce Filters & Sort Bar */}
+          <div className="mt-4 flex flex-wrap items-center gap-2.5 bg-[var(--ta-ui-surface)] p-3 text-xs">
+            <span className="flex items-center gap-1.5 font-medium text-[var(--ta-ui-muted)]">
+              <SlidersHorizontal className="h-3.5 w-3.5" />
+              Filters
+            </span>
+
+            <select
+              value={sortBy}
+              onChange={(e) => setSortBy(e.target.value as SortOption)}
+              aria-label="Sort results"
+              className="bg-[var(--ta-ui-bg)] px-2.5 py-1.5 text-xs font-medium outline-none"
+            >
+              <option value="featured">Sort: Featured</option>
+              <option value="price_asc">Price: Low to High</option>
+              <option value="price_desc">Price: High to Low</option>
+              <option value="top_rated">Rating: Highest First</option>
+            </select>
+
+            <select
+              value={genderFilter}
+              onChange={(e) => setGenderFilter(e.target.value as "ALL" | "MEN" | "WOMEN")}
+              aria-label="Filter by gender"
+              className="bg-[var(--ta-ui-bg)] px-2.5 py-1.5 text-xs font-medium outline-none"
+            >
+              <option value="ALL">Gender: All</option>
+              <option value="MEN">Men</option>
+              <option value="WOMEN">Women</option>
+            </select>
+
+            <select
+              value={categoryFilter}
+              onChange={(e) => setCategoryFilter(e.target.value as "ALL" | GarmentCategory)}
+              aria-label="Filter by category"
+              className="bg-[var(--ta-ui-bg)] px-2.5 py-1.5 text-xs font-medium outline-none"
+            >
+              <option value="ALL">Category: All</option>
+              <option value="KNITS">Knits</option>
+              <option value="TEES">Tees</option>
+              <option value="HOODIES">Hoodies</option>
+              <option value="DRESSES">Dresses</option>
+            </select>
+
+            <select
+              value={colorFilter}
+              onChange={(e) => setColorFilter(e.target.value as "ALL" | GarmentColor)}
+              aria-label="Filter by color"
+              className="bg-[var(--ta-ui-bg)] px-2.5 py-1.5 text-xs font-medium outline-none"
+            >
+              <option value="ALL">Color: All</option>
+              <option value="Black">Black</option>
+              <option value="Charcoal">Charcoal</option>
+              <option value="Bone">Bone</option>
+              <option value="White">White</option>
+            </select>
+
+            <select
+              value={priceFilter}
+              onChange={(e) => setPriceFilter(e.target.value as PriceFilter)}
+              aria-label="Filter by price"
+              className="bg-[var(--ta-ui-bg)] px-2.5 py-1.5 text-xs font-medium outline-none"
+            >
+              <option value="ALL">Price: All</option>
+              <option value="UNDER_1000">Under ₹1,000</option>
+              <option value="1000_1500">₹1,000 – ₹1,500</option>
+              <option value="OVER_1500">₹1,500+</option>
+            </select>
+
+            <button
+              type="button"
+              onClick={() => setMinRating((r) => (r === 4.8 ? 0 : 4.8))}
+              className={`px-2.5 py-1.5 text-xs font-medium transition ${
+                minRating === 4.8
+                  ? "bg-[var(--ta-ui-invert-bg)] text-[var(--ta-ui-invert-fg)]"
+                  : "bg-[var(--ta-ui-bg)] text-[var(--ta-ui-fg)]"
+              }`}
+            >
+              4.8★ &amp; up
+            </button>
+
+            <span className="ml-auto text-xs text-[var(--ta-ui-muted)]">
+              {filtered.length} {filtered.length === 1 ? "result" : "results"}
+            </span>
           </div>
 
           {/* Results */}
-          <div className="mt-6 max-h-[60vh] overflow-y-auto">
-            {matches.length === 0 ? (
-              <p className="py-8 text-center text-sm text-[var(--ta-ui-muted)]">
-                No pieces found for &ldquo;{query}&rdquo;.
+          <div className="mt-5 max-h-[55vh] overflow-y-auto">
+            {filtered.length === 0 ? (
+              <p className="py-10 text-center text-sm text-[var(--ta-ui-muted)]">
+                No pieces match your search and filters.
               </p>
             ) : (
               <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-                {matches.map((product) => (
+                {filtered.map((product) => (
                   <Link
                     key={product.id}
                     href={`/product/${product.slug}`}
