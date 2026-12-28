@@ -2,15 +2,17 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Heart, Menu, ShoppingBag, User, X } from "lucide-react";
+import { Heart, Menu, Search, ShoppingBag, User, X } from "lucide-react";
 import { useBagStore } from "@/src/store/bag-store";
 import { useCommunityStore } from "@/src/store/community-store";
 import { ThemeToggleButton, useTheme } from "@/src/components/ThemeProvider";
 import { SignInModal } from "@/src/components/SignInModal";
+import { SearchModal } from "@/src/components/SearchModal";
 
 export function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [signInOpen, setSignInOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
 
   const { items, wishlistIds, openBag } = useBagStore();
   const user = useCommunityStore((s) => s.user);
@@ -69,6 +71,15 @@ export function Navbar() {
 
           {/* Right: Utility Actions */}
           <div className="flex flex-1 items-center justify-end gap-2 sm:gap-3">
+            <button
+              type="button"
+              onClick={() => setSearchOpen(true)}
+              className="flex h-9 items-center gap-1.5 px-2 text-xs font-medium text-[var(--ta-ui-fg)] transition hover:opacity-75"
+              aria-label="Search products"
+            >
+              <Search className="h-4 w-4" />
+            </button>
+
             <Link
               href="/wishlist"
               className="relative flex h-9 items-center gap-1.5 px-2 text-xs font-medium text-[var(--ta-ui-fg)] transition hover:opacity-75"
@@ -127,6 +138,7 @@ export function Navbar() {
       </header>
 
       <SignInModal isOpen={signInOpen} onClose={() => setSignInOpen(false)} />
+      <SearchModal isOpen={searchOpen} onClose={() => setSearchOpen(false)} />
     </>
   );
 }
