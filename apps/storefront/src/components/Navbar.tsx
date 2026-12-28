@@ -28,13 +28,13 @@ export function Navbar() {
           Free shipping over ₹1,499 &middot; Use code THREAD10 for 10% off
         </div>
 
-        <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-6">
+        <div className="mx-auto flex h-14 max-w-[1440px] items-center justify-between gap-2 px-3 sm:h-16 sm:gap-4 sm:px-6">
           {/* Left: Hamburger + Nav Links (desktop) */}
-          <div className="flex flex-1 items-center gap-6">
+          <div className="flex items-center gap-4 md:flex-1">
             <button
               type="button"
               onClick={() => setMobileMenuOpen((v) => !v)}
-              className="flex h-9 w-9 shrink-0 items-center justify-center text-[var(--ta-ui-fg)] md:hidden"
+              className="flex h-8 w-8 shrink-0 items-center justify-center text-[var(--ta-ui-fg)] md:hidden"
               aria-label="Toggle navigation menu"
             >
               {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -57,7 +57,7 @@ export function Navbar() {
           </div>
 
           {/* Center: Non-overlapping Brand Logo */}
-          <Link href="/" className="flex shrink-0 items-center justify-center px-2">
+          <Link href="/" className="flex shrink-0 items-center justify-center px-1 sm:px-2">
             <img
               src={
                 theme === "light"
@@ -65,16 +65,16 @@ export function Navbar() {
                   : "/brand/logos/threadaxe-wordmark-white.svg"
               }
               alt="ThreadAxe"
-              className="h-4 w-auto sm:h-5"
+              className="h-3.5 w-auto sm:h-5"
             />
           </Link>
 
           {/* Right: Utility Actions */}
-          <div className="flex flex-1 items-center justify-end gap-2 sm:gap-3">
+          <div className="flex items-center justify-end gap-1 sm:gap-3 md:flex-1">
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
-              className="flex h-9 items-center gap-1.5 px-2 text-xs font-medium text-[var(--ta-ui-fg)] transition hover:opacity-75"
+              className="flex h-8 w-8 items-center justify-center text-xs font-medium text-[var(--ta-ui-fg)] transition hover:opacity-75 sm:w-auto sm:px-2"
               aria-label="Search products"
             >
               <Search className="h-4 w-4" />
@@ -82,7 +82,7 @@ export function Navbar() {
 
             <Link
               href="/wishlist"
-              className="relative flex h-9 items-center gap-1.5 px-2 text-xs font-medium text-[var(--ta-ui-fg)] transition hover:opacity-75"
+              className="relative flex h-8 items-center gap-1 px-1.5 text-xs font-medium text-[var(--ta-ui-fg)] transition hover:opacity-75 sm:px-2"
               aria-label="Wishlist"
             >
               <Heart className={`h-4 w-4 ${wishlistCount > 0 ? "fill-[#E86870] text-[#E86870]" : ""}`} />
@@ -92,7 +92,7 @@ export function Navbar() {
             <button
               type="button"
               onClick={() => setSignInOpen(true)}
-              className="flex h-9 items-center gap-1.5 px-2 text-xs font-medium text-[var(--ta-ui-fg)] transition hover:opacity-75"
+              className="flex h-8 items-center gap-1.5 px-1.5 text-xs font-medium text-[var(--ta-ui-fg)] transition hover:opacity-75 sm:px-2"
               aria-label="Account"
             >
               <User className="h-4 w-4" />
@@ -101,10 +101,11 @@ export function Navbar() {
 
             <ThemeToggleButton />
 
+            {/* Desktop Bag (Mobile has Bag in bottom dock) */}
             <button
               type="button"
               onClick={openBag}
-              className="flex h-9 items-center gap-1.5 px-2 text-xs font-medium uppercase tracking-wider text-[var(--ta-ui-fg)] transition hover:opacity-75"
+              className="hidden h-9 items-center gap-1.5 px-2 text-xs font-medium uppercase tracking-wider text-[var(--ta-ui-fg)] transition hover:opacity-75 md:flex"
               aria-label="Shopping bag"
             >
               <ShoppingBag className="h-4 w-4" />
