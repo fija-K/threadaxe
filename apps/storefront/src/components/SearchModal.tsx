@@ -106,17 +106,17 @@ export function SearchModal({ isOpen, onClose }: Props) {
 
   return (
     <div className="fixed inset-0 z-50 flex flex-col bg-black/75 backdrop-blur-sm">
-      <div className="w-full bg-[var(--ta-ui-bg)] px-4 py-6 text-[var(--ta-ui-fg)] shadow-2xl sm:px-6">
-        <div className="mx-auto max-w-[1440px]">
+      <div className="flex h-[100dvh] w-full flex-col bg-[var(--ta-ui-bg)] px-4 py-4 text-[var(--ta-ui-fg)] shadow-2xl sm:h-auto sm:px-6 sm:py-6">
+        <div className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col overflow-hidden">
           {/* Search Input Row */}
-          <div className="flex items-center gap-3 border-b border-[var(--ta-ui-border)] pb-4">
-            <Search className="h-5 w-5 text-[var(--ta-ui-muted)]" />
+          <div className="flex items-center gap-3 border-b border-[var(--ta-ui-border)] pb-3 sm:pb-4">
+            <Search className="h-5 w-5 shrink-0 text-[var(--ta-ui-muted)]" />
             <input
               autoFocus
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search knits, dresses, hoodies, tees..."
-              className="flex-1 bg-transparent font-display text-lg outline-none placeholder:text-[var(--ta-ui-muted)] sm:text-xl"
+              placeholder="Search knits, dresses, hoodies..."
+              className="flex-1 bg-transparent font-display text-base outline-none placeholder:text-[var(--ta-ui-muted)] sm:text-xl"
             />
             <button
               type="button"
@@ -155,11 +155,11 @@ export function SearchModal({ isOpen, onClose }: Props) {
             )}
           </div>
 
-          {/* E-Commerce Filters & Sort Bar */}
-          <div className="mt-4 flex flex-wrap items-center gap-2.5 bg-[var(--ta-ui-surface)] p-3 text-xs">
-            <span className="flex items-center gap-1.5 font-medium text-[var(--ta-ui-muted)]">
+          {/* E-Commerce Filters & Sort Bar (1-row swipeable on mobile) */}
+          <div className="mt-3 flex items-center gap-2 overflow-x-auto bg-[var(--ta-ui-surface)] p-2.5 text-xs sm:mt-4 sm:flex-wrap sm:p-3">
+            <span className="flex shrink-0 items-center gap-1.5 font-medium text-[var(--ta-ui-muted)]">
               <SlidersHorizontal className="h-3.5 w-3.5" />
-              Filters
+              <span className="hidden sm:inline">Filters</span>
             </span>
 
             <select
@@ -241,7 +241,7 @@ export function SearchModal({ isOpen, onClose }: Props) {
           </div>
 
           {/* Results */}
-          <div className="mt-5 max-h-[55vh] overflow-y-auto">
+          <div className="mt-4 flex-1 overflow-y-auto sm:mt-5 sm:max-h-[55vh]">
             {filtered.length === 0 ? (
               <p className="py-10 text-center text-sm text-[var(--ta-ui-muted)]">
                 No pieces match your search and filters.
