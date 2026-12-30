@@ -1,6 +1,6 @@
 {
   "openapi": "3.1.0",
-  "info": {"title": "ThreadAxe API", "version": "0.1.0", "description": "Starter source contract; commerce endpoints not implemented."},
+  "info": {"title": "ThreadAxe API", "version": "0.2.0", "description": "Catalog read API (BE-002) implemented. Admin product routes implemented (unauthenticated pending auth middleware)."},
   "servers": [{"url": "http://localhost:3001/api/v1"}],
   "paths": {
     "/health": {
@@ -12,6 +12,348 @@
             "description": "API process alive",
             "content": {"application/json": {"schema": {"type":"object","required":["data"],"properties":{"data":{"type":"object","required":["service","status","apiVersion"],"properties":{"service":{"const":"threadaxe-api"},"status":{"const":"ok"},"apiVersion":{"const":"v1"}}}}}}}
           }
+        }
+      }
+    },
+    "/catalog/products": {
+      "get": {
+        "operationId": "listCatalogProducts",
+        "summary": "Paginated published product listing",
+        "parameters": [
+          {"name": "category", "in": "query", "schema": {"type": "string", "enum": ["TEES","HOODIES","KNITS","DRESSES"]}},
+          {"name": "collection", "in": "query", "schema": {"type": "string"}},
+          {"name": "gender", "in": "query", "schema": {"type": "string", "enum": ["MENS","WOMENS","UNISEX"]}},
+          {"name": "search", "in": "query", "schema": {"type": "string"}},
+          {"name": "cursor", "in": "query", "schema": {"type": "string"}},
+          {"name": "limit", "in": "query", "schema": {"type": "integer", "minimum": 1, "maximum": 100, "default": 20}}
+        ],
+        "responses": {
+          "200": {
+            "description": "Paginated product list",
+            "content": {"application/json": {"schema": {"type":"object","required":["data"],"properties":{"data":{"type":"object","required":["items","nextCursor"],"properties":{"items":{"type":"array","items":{"$ref":"#/components/schemas/StorefrontProduct"}},"nextCursor":{"type":["string","null"]}}}}}}}
+          },
+          "500": {"description": "Unexpected error", "content": {"application/json": {"schema": {"$ref":"#/components/schemas/ApiError"}}}}
+        }
+      }
+    },
+    "/catalog/products/{slug}": {
+      "get": {
+        "operationId": "getCatalogProduct",
+        "summary": "Single published product by slug",
+        "parameters": [{"name": "slug", "in": "path", "required": true, "schema": {"type": "string"}}],
+        "responses": {
+          "200": {
+            "description": "Product found",
+            "content": {"application/json": {"schema": {"type":"object","required":["data"],"properties":{"data":{"$ref":"#/components/schemas/StorefrontProduct"}}}}}
+          },
+          "404": {"description": "Product not found", "content": {"application/json": {"schema": {"$ref":"#/components/schemas/ApiError"}}}},
+          "500": {"description": "Unexpected error", "content": {"application/json": {"schema": {"$ref":"#/components/schemas/ApiError"}}}}
+        }
+      }
+    },
+    "/catalog/categories": {
+      "get": {
+        "operationId": "listCategories",
+        "summary": "Category list",
+        "responses": {
+          "200": {
+            "description": "Category list",
+            "content": {"application/json": {"schema": {"type":"object","required":["data"],"properties":{"data":{"type":"array","items":{"$ref":"#/components/schemas/CategoryDto"}}}}}}}
+          },
+          "500": {"description": "Unexpected error", "content": {"application/json": {"schema": {"$ref":"#/components/schemas/ApiError"}}}}
+        }
+      }
+    },
+    "/catalog/collections": {
+      "get": {
+        "operationId": "listCollections",
+        "summary": "Collection list",
+        "responses": {
+          "200": {
+            "description": "Collection list",
+            "content": {"application/json": {"schema": {"type":"object","required":["data"],"properties":{"data":{"type":"array","items":{"$ref":"#/components/schemas/CollectionDto"}}}}}}}
+          },
+          "500": {"description": "Unexpected error", "content": {"application/json": {"schema": {"$ref":"#/components/schemas/ApiError"}}}}
+        }
+      }
+    },
+    "/admin/products": {
+      "get": {
+        "operationId": "listAdminProducts",
+        "summary": "Admin product list (all statuses)",
+        "responses": {
+          "200": {
+            "description": "Admin product list",
+            "content": {"application/json": {"schema": {"type":"object","required":["data"],"properties":{"data":{"type":"array","items":{"$ref":"#/components/schemas/AdminProductListItem"}}}}}}}
+          },
+          "500": {"description": "Unexpected error", "content": {"application/json": {"schema": {"$ref":"#/components/schemas/ApiError"}}}}
+        }
+      },
+      "post": {
+        "operationId": "createAdminProduct",
+        "summary": "Create product",
+        "requestBody": {"required": true, "content": {"application/json": {"schema": {"$ref":"#/components/schemas/CreateProductInput"}}}},
+        "responses": {
+          "201": {
+            "description": "Product created",
+            "content": {"application/json": {"schema": {"type":"object","required":["data"],"properties":{"data":{"$ref":"#/components/schemas/AdminProductDto"}}}}}
+          },
+          "500": {"description": "Unexpected error", "content": {"application/json": {"schema": {"$ref":"#/components/schemas/ApiError"}}}}
+        }
+      }
+    },
+    "/admin/products/{id}": {
+      "get": {
+        "operationId": "getAdminProduct",
+        "summary": "Admin product detail",
+        "parameters": [{"name": "id", "in": "path", "required": true, "schema": {"type": "string"}}],
+        "responses": {
+          "200": {
+            "description": "Product found",
+            "content": {"application/json": {"schema": {"type":"object","required":["data"],"properties":{"data":{"$ref":"#/components/schemas/AdminProductDto"}}}}}
+          },
+          "404": {"description": "Product not found", "content": {"application/json": {"schema": {"$ref":"#/components/schemas/ApiError"}}}},
+          "500": {"description": "Unexpected error", "content": {"application/json": {"schema": {"$ref":"#/components/schemas/ApiError"}}}}
+        }
+      },
+      "patch": {
+        "operationId": "updateAdminProduct",
+        "summary": "Partial product update",
+        "parameters": [{"name": "id", "in": "path", "required": true, "schema": {"type": "string"}}],
+        "requestBody": {"required": true, "content": {"application/json": {"schema": {"$ref":"#/components/schemas/CreateProductInput"}}}},
+        "responses": {
+          "200": {
+            "description": "Product updated",
+            "content": {"application/json": {"schema": {"type":"object","required":["data"],"properties":{"data":{"$ref":"#/components/schemas/AdminProductDto"}}}}}
+          },
+          "500": {"description": "Unexpected error", "content": {"application/json": {"schema": {"$ref":"#/components/schemas/ApiError"}}}}
+        }
+      }
+    },
+    "/admin/products/{id}/publish": {
+      "post": {
+        "operationId": "publishAdminProduct",
+        "summary": "Publish product (set status PUBLISHED)",
+        "parameters": [{"name": "id", "in": "path", "required": true, "schema": {"type": "string"}}],
+        "responses": {
+          "200": {
+            "description": "Product published",
+            "content": {"application/json": {"schema": {"type":"object","required":["data"],"properties":{"data":{"type":"object","required":["id","slug","status"],"properties":{"id":{"type":"string"},"slug":{"type":"string"},"status":{"type":"string"}}}}}}}
+          },
+          "500": {"description": "Unexpected error", "content": {"application/json": {"schema": {"$ref":"#/components/schemas/ApiError"}}}}
+        }
+      }
+    },
+    "/admin/products/{id}/archive": {
+      "post": {
+        "operationId": "archiveAdminProduct",
+        "summary": "Archive product (set status ARCHIVED)",
+        "parameters": [{"name": "id", "in": "path", "required": true, "schema": {"type": "string"}}],
+        "responses": {
+          "200": {
+            "description": "Product archived",
+            "content": {"application/json": {"schema": {"type":"object","required":["data"],"properties":{"data":{"type":"object","required":["id","slug","status"],"properties":{"id":{"type":"string"},"slug":{"type":"string"},"status":{"type":"string"}}}}}}}
+          },
+          "500": {"description": "Unexpected error", "content": {"application/json": {"schema": {"$ref":"#/components/schemas/ApiError"}}}}
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ApiError": {
+        "type": "object",
+        "required": ["error"],
+        "properties": {
+          "error": {
+            "type": "object",
+            "required": ["code","message","requestId"],
+            "properties": {
+              "code": {"type": "string"},
+              "message": {"type": "string"},
+              "details": {"type": "object"},
+              "requestId": {"type": "string"}
+            }
+          }
+        }
+      },
+      "StorefrontProduct": {
+        "type": "object",
+        "required": ["id","slug","sku","title","category","color","genderTags","stickerFinish","imageUrl","gallery","offerTags","reviewCount","pricePaise","garmentTone","measurements"],
+        "properties": {
+          "id": {"type": "string"},
+          "slug": {"type": "string"},
+          "sku": {"type": "string"},
+          "title": {"type": "string"},
+          "subtitle": {"type": ["string","null"]},
+          "category": {"type": "string", "enum": ["TEES","HOODIES","KNITS","DRESSES"]},
+          "color": {"type": "string", "enum": ["Black","Charcoal","Bone","White"]},
+          "wardrobeCategory": {"type": ["string","null"]},
+          "fitTag": {"type": ["string","null"]},
+          "genderTags": {"type": "array", "items": {"type": "string"}},
+          "gsm": {"type": ["integer","null"]},
+          "fabric": {"type": ["string","null"]},
+          "stickerFinish": {"type": "string", "enum": ["MATTE_DTF","CHROME_FOIL"]},
+          "sigilId": {"type": ["string","null"]},
+          "imageUrl": {"type": "string"},
+          "gallery": {"type": "array", "items": {"type": "string"}},
+          "offerTags": {"type": "array", "items": {"type": "string"}},
+          "rating": {"type": ["number","null"]},
+          "reviewCount": {"type": "integer"},
+          "topReview": {"type": ["string","null"]},
+          "pricePaise": {"type": "integer"},
+          "mrpPaise": {"type": ["integer","null"]},
+          "badge": {"type": ["string","null"]},
+          "garmentTone": {"type": "string", "enum": ["pitch","charcoal","washed"]},
+          "measurements": {"type": "object"},
+          "description": {"type": ["string","null"]}
+        }
+      },
+      "CategoryDto": {
+        "type": "object",
+        "required": ["id","name","slug"],
+        "properties": {
+          "id": {"type": "string"},
+          "name": {"type": "string"},
+          "slug": {"type": "string"},
+          "description": {"type": ["string","null"]}
+        }
+      },
+      "CollectionDto": {
+        "type": "object",
+        "required": ["id","name","slug"],
+        "properties": {
+          "id": {"type": "string"},
+          "name": {"type": "string"},
+          "slug": {"type": "string"},
+          "description": {"type": ["string","null"]}
+        }
+      },
+      "VariantDto": {
+        "type": "object",
+        "required": ["id","productId","size","color","sku","stock","inStock"],
+        "properties": {
+          "id": {"type": "string"},
+          "productId": {"type": "string"},
+          "size": {"type": "string"},
+          "color": {"type": "string"},
+          "sku": {"type": "string"},
+          "pricePaise": {"type": ["integer","null"]},
+          "stock": {"type": "integer"},
+          "inStock": {"type": "boolean"}
+        }
+      },
+      "MediaDto": {
+        "type": "object",
+        "required": ["id","productId","type","url","sortOrder","isPrimary"],
+        "properties": {
+          "id": {"type": "string"},
+          "productId": {"type": "string"},
+          "type": {"type": "string", "enum": ["IMAGE","VIDEO"]},
+          "url": {"type": "string"},
+          "alt": {"type": ["string","null"]},
+          "sortOrder": {"type": "integer"},
+          "isPrimary": {"type": "boolean"}
+        }
+      },
+      "MeasurementDto": {
+        "type": "object",
+        "required": ["id","productId","size","chestInches","lengthInches","shoulderInches","inStock"],
+        "properties": {
+          "id": {"type": "string"},
+          "productId": {"type": "string"},
+          "size": {"type": "string"},
+          "chestInches": {"type": "number"},
+          "lengthInches": {"type": "number"},
+          "shoulderInches": {"type": "number"},
+          "inStock": {"type": "boolean"}
+        }
+      },
+      "AdminProductListItem": {
+        "type": "object",
+        "required": ["id","slug","sku","title","status","pricePaise","createdAt"],
+        "properties": {
+          "id": {"type": "string"},
+          "slug": {"type": "string"},
+          "sku": {"type": "string"},
+          "title": {"type": "string"},
+          "status": {"type": "string"},
+          "pricePaise": {"type": "integer"},
+          "createdAt": {"type": "string", "format": "date-time"}
+        }
+      },
+      "AdminProductDto": {
+        "type": "object",
+        "required": ["id","slug","sku","title","category","color","status","pricePaise","variants","media","measurements","createdAt","updatedAt"],
+        "properties": {
+          "id": {"type": "string"},
+          "slug": {"type": "string"},
+          "sku": {"type": "string"},
+          "title": {"type": "string"},
+          "subtitle": {"type": ["string","null"]},
+          "description": {"type": ["string","null"]},
+          "category": {"type": "string"},
+          "color": {"type": "string"},
+          "status": {"type": "string"},
+          "pricePaise": {"type": "integer"},
+          "mrpPaise": {"type": ["integer","null"]},
+          "variants": {"type": "array", "items": {"$ref": "#/components/schemas/VariantDto"}},
+          "media": {"type": "array", "items": {"$ref": "#/components/schemas/MediaDto"}},
+          "measurements": {"type": "array", "items": {"$ref": "#/components/schemas/MeasurementDto"}},
+          "createdAt": {"type": "string", "format": "date-time"},
+          "updatedAt": {"type": "string", "format": "date-time"}
+        }
+      },
+      "CreateProductInput": {
+        "type": "object",
+        "required": ["slug","sku","title","category","color","genderTags","stickerFinish","imageUrl","pricePaise","garmentTone"],
+        "properties": {
+          "slug": {"type": "string"},
+          "sku": {"type": "string"},
+          "title": {"type": "string"},
+          "subtitle": {"type": "string"},
+          "description": {"type": "string"},
+          "category": {"type": "string", "enum": ["TEES","HOODIES","KNITS","DRESSES"]},
+          "color": {"type": "string", "enum": ["Black","Charcoal","Bone","White"]},
+          "wardrobeCategory": {"type": "string"},
+          "fitTag": {"type": "string"},
+          "genderTags": {"type": "array", "items": {"type": "string"}},
+          "gsm": {"type": "integer"},
+          "fabric": {"type": "string"},
+          "stickerFinish": {"type": "string", "enum": ["MATTE_DTF","CHROME_FOIL"]},
+          "sigilId": {"type": "string"},
+          "imageUrl": {"type": "string"},
+          "offerTags": {"type": "array", "items": {"type": "string"}},
+          "rating": {"type": "number"},
+          "pricePaise": {"type": "integer"},
+          "mrpPaise": {"type": "integer"},
+          "badge": {"type": "string"},
+          "garmentTone": {"type": "string", "enum": ["pitch","charcoal","washed"]},
+          "status": {"type": "string", "enum": ["DRAFT","PUBLISHED","ARCHIVED"]}
+        }
+      },
+      "CatalogQuery": {
+        "type": "object",
+        "properties": {
+          "category": {"type": "string"},
+          "collection": {"type": "string"},
+          "gender": {"type": "string"},
+          "search": {"type": "string"},
+          "cursor": {"type": "string"},
+          "limit": {"type": "integer"}
+        }
+      },
+      "ShoppableReel": {
+        "type": "object",
+        "required": ["id","title","slug","videoUrl","coverUrl","productIds","createdAt"],
+        "properties": {
+          "id": {"type": "string"},
+          "title": {"type": "string"},
+          "slug": {"type": "string"},
+          "videoUrl": {"type": "string"},
+          "coverUrl": {"type": "string"},
+          "productIds": {"type": "array", "items": {"type": "string"}},
+          "createdAt": {"type": "string", "format": "date-time"}
         }
       }
     }
