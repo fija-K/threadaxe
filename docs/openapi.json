@@ -1,6 +1,6 @@
 {
   "openapi": "3.1.0",
-  "info": {"title": "ThreadAxe API", "version": "0.1.0", "description": "Starter source contract; commerce endpoints not implemented."},
+  "info": {"title": "ThreadAxe API", "version": "0.2.0", "description": "ThreadAxe API contract v1. Catalog read endpoints implemented in BE-002."},
   "servers": [{"url": "http://localhost:3001/api/v1"}],
   "paths": {
     "/health": {
@@ -12,6 +12,186 @@
             "description": "API process alive",
             "content": {"application/json": {"schema": {"type":"object","required":["data"],"properties":{"data":{"type":"object","required":["service","status","apiVersion"],"properties":{"service":{"const":"threadaxe-api"},"status":{"const":"ok"},"apiVersion":{"const":"v1"}}}}}}}
           }
+        }
+      }
+    },
+    "/catalog/products": {
+      "get": {
+        "operationId": "listCatalogProducts",
+        "summary": "Paginated public listing of published products",
+        "parameters": [
+          {"name": "cursor", "in": "query", "schema": {"type": "string"}, "description": "Pagination cursor"},
+          {"name": "limit", "in": "query", "schema": {"type": "integer", "minimum": 1, "maximum": 100, "default": 20}, "description": "Page size"},
+          {"name": "category", "in": "query", "schema": {"type": "string"}, "description": "Filter by category slug"},
+          {"name": "collection", "in": "query", "schema": {"type": "string"}, "description": "Filter by collection slug"},
+          {"name": "gender", "in": "query", "schema": {"type": "string", "enum": ["UNISEX", "WOMEN", "MEN"]}, "description": "Filter by gender tag"},
+          {"name": "search", "in": "query", "schema": {"type": "string"}, "description": "Search title, slug, or SKU"}
+        ],
+        "responses": {
+          "200": {
+            "description": "Paginated product list",
+            "content": {"application/json": {"schema": {"type": "object", "required": ["data"], "properties": {"data": {"type": "object", "required": ["items", "nextCursor"], "properties": {"items": {"type": "array", "items": {"$ref": "#/components/schemas/StorefrontProduct"}}, "nextCursor": {"type": ["string", "null"]}}}}}}}
+          }
+        }
+      }
+    },
+    "/catalog/products/{slug}": {
+      "get": {
+        "operationId": "getCatalogProductBySlug",
+        "summary": "Get a single published product by slug",
+        "parameters": [
+          {"name": "slug", "in": "path", "required": true, "schema": {"type": "string"}}
+        ],
+        "responses": {
+          "200": {
+            "description": "Product detail",
+            "content": {"application/json": {"schema": {"type": "object", "required": ["data"], "properties": {"data": {"$ref": "#/components/schemas/StorefrontProduct"}}}}}
+          },
+          "404": {"description": "Product not found"}
+        }
+      }
+    },
+    "/catalog/categories": {
+      "get": {
+        "operationId": "listCatalogCategories",
+        "summary": "Public category list",
+        "responses": {
+          "200": {
+            "description": "Category list",
+            "content": {"application/json": {"schema": {"type": "object", "required": ["data"], "properties": {"data": {"type": "object", "required": ["items", "nextCursor"], "properties": {"items": {"type": "array", "items": {"$ref": "#/components/schemas/CategoryDto"}}, "nextCursor": {"type": ["string", "null"]}}}}}}}
+          }
+        }
+      }
+    },
+    "/catalog/collections": {
+      "get": {
+        "operationId": "listCatalogCollections",
+        "summary": "Public collection list",
+        "responses": {
+          "200": {
+            "description": "Collection list",
+            "content": {"application/json": {"schema": {"type": "object", "required": ["data"], "properties": {"data": {"type": "object", "required": ["items", "nextCursor"], "properties": {"items": {"type": "array", "items": {"$ref": "#/components/schemas/CollectionDto"}}, "nextCursor": {"type": ["string", "null"]}}}}}}}
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "StorefrontProduct": {
+        "type": "object",
+        "required": ["id", "slug", "sku", "title", "category", "fitTag", "gsm", "fabric", "stickerFinish", "genderTags", "imageUrl", "gallery", "offerTags", "reviewCount", "pricePaise", "garmentTone", "measurements", "media", "variants", "categoryDto"],
+        "properties": {
+          "id": {"type": "string"},
+          "slug": {"type": "string"},
+          "sku": {"type": "string"},
+          "title": {"type": "string"},
+          "subtitle": {"type": ["string", "null"]},
+          "category": {"type": "string", "enum": ["TEES", "HOODIES", "KNITS", "DRESSES"]},
+          "color": {"type": "string", "enum": ["Black", "Charcoal", "Bone", "White"]},
+          "wardrobeCategory": {"type": ["string", "null"]},
+          "fitTag": {"type": "string"},
+          "genderTags": {"type": "array", "items": {"type": "string", "enum": ["UNISEX", "WOMEN", "MEN"]}},
+          "gsm": {"type": "integer"},
+          "fabric": {"type": "string"},
+          "stickerFinish": {"type": "string", "enum": ["MATTE DTF", "CHROME FOIL"]},
+          "sigilId": {"type": ["string", "null"]},
+          "imageUrl": {"type": "string"},
+          "gallery": {"type": "array", "items": {"type": "string"}},
+          "offerTags": {"type": "array", "items": {"type": "string"}},
+          "rating": {"type": ["number", "null"]},
+          "reviewCount": {"type": "integer"},
+          "topReview": {"type": ["string", "null"]},
+          "pricePaise": {"type": "integer"},
+          "mrpPaise": {"type": ["integer", "null"]},
+          "badge": {"type": ["string", "null"]},
+          "garmentTone": {"type": "string", "enum": ["pitch", "charcoal", "washed"]},
+          "measurements": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "required": ["size", "chestInches", "lengthInches", "shoulderInches", "inStock"],
+              "properties": {
+                "size": {"type": "string", "enum": ["S", "M", "L", "XL"]},
+                "chestInches": {"type": "number"},
+                "lengthInches": {"type": "number"},
+                "shoulderInches": {"type": "number"},
+                "inStock": {"type": "boolean"}
+              }
+            }
+          },
+          "description": {"type": ["string", "null"]},
+          "media": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "type", "url", "sortOrder", "isPrimary"],
+              "properties": {
+                "id": {"type": "string"},
+                "type": {"type": "string", "enum": ["IMAGE", "VIDEO"]},
+                "url": {"type": "string"},
+                "alt": {"type": ["string", "null"]},
+                "sortOrder": {"type": "integer"},
+                "isPrimary": {"type": "boolean"}
+              }
+            }
+          },
+          "variants": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "size", "color", "sku", "stock", "inStock"],
+              "properties": {
+                "id": {"type": "string"},
+                "size": {"type": "string"},
+                "color": {"type": "string"},
+                "sku": {"type": "string"},
+                "pricePaise": {"type": ["integer", "null"]},
+                "stock": {"type": "integer"},
+                "inStock": {"type": "boolean"}
+              }
+            }
+          },
+          "categoryDto": {
+            "type": "object",
+            "required": ["id", "name", "slug"],
+            "properties": {
+              "id": {"type": "string"},
+              "name": {"type": "string"},
+              "slug": {"type": "string"},
+              "description": {"type": ["string", "null"]}
+            }
+          },
+          "collection": {
+            "type": ["object", "null"],
+            "required": ["id", "name", "slug"],
+            "properties": {
+              "id": {"type": "string"},
+              "name": {"type": "string"},
+              "slug": {"type": "string"},
+              "description": {"type": ["string", "null"]}
+            }
+          }
+        }
+      },
+      "CategoryDto": {
+        "type": "object",
+        "required": ["id", "name", "slug"],
+        "properties": {
+          "id": {"type": "string"},
+          "name": {"type": "string"},
+          "slug": {"type": "string"},
+          "description": {"type": ["string", "null"]}
+        }
+      },
+      "CollectionDto": {
+        "type": "object",
+        "required": ["id", "name", "slug"],
+        "properties": {
+          "id": {"type": "string"},
+          "name": {"type": "string"},
+          "slug": {"type": "string"},
+          "description": {"type": ["string", "null"]}
         }
       }
     }
