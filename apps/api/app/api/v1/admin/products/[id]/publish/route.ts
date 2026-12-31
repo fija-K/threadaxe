@@ -1,5 +1,6 @@
 import { NextRequest } from "next/server";
-import { getDb } from "@/lib/db";
+import { db } from "@/lib/db";
+import { auth, requireRole, AUTH_ROLES } from "@/lib/auth";
 import { ApiSuccess, ApiError } from "@threadaxe/shared";
 
 function requestId() {
@@ -17,12 +18,21 @@ function errorResponse(
   return Response.json(body, { status });
 }
 
+async function getSession(req: NextRequest) {
+  return await auth.api.getSession({ headers: req.headers });
+}
+
 export async function POST(
   _req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
+  const session = await getSession(_req);
+  const roleCheck = requireRole(session, [AUTH_ROLES.OWNER, AUTH_ROLES.STAFF]);
+  if (!roleCheck.allowed) {
+    return errorResponse(roleCheck.code!, "Unauthorized", roleCheck.status);
+  }
+
   try {
-    const db = getDb();
     const { id } = await params;
 
     const product = await db.product.update({

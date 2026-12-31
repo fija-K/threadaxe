@@ -13,6 +13,17 @@ Expected HTTP: 400 invalid request, 401 unauthenticated, 403 forbidden, 404 miss
 ```
 No database or provider network call.
 
+## BE-002 — Admin product management (implemented, auth middleware added)
+Auth middleware: Better Auth with session cookie. Roles: `OWNER`, `STAFF`, `customer`.
+Auth routes mount at `/api/v1/auth/*` (login/session/logout via Better Auth).
+
+- `GET /api/v1/admin/products` — `OWNER` or `STAFF`
+- `POST /api/v1/admin/products` — `OWNER` or `STAFF`
+- `GET /api/v1/admin/products/:id` — `OWNER` or `STAFF`
+- `PATCH /api/v1/admin/products/:id` — `OWNER` or `STAFF`
+- `POST /api/v1/admin/products/:id/publish` — `OWNER` or `STAFF`
+- `POST /api/v1/admin/products/:id/archive` — `OWNER` only
+
 ## BE-002 — Catalog read API (implemented, typechecked, built)
 All routes are public, no auth. Requires DATABASE_URL (Neon) to serve data at runtime.
 
@@ -29,16 +40,6 @@ All routes are public, no auth. Requires DATABASE_URL (Neon) to serve data at ru
 
 `GET /api/v1/catalog/collections` — Collection list
 - Response: `{ "data": CollectionDto[] }`
-
-## BE-002 — Admin product management (implemented, unauthenticated pending auth middleware)
-Auth middleware TBD — routes currently unauthenticated until Better Auth + role checks are added.
-
-`GET /api/v1/admin/products` — Admin product list (all statuses)
-`POST /api/v1/admin/products` — Create product (CreateProductInput)
-`GET /api/v1/admin/products/:id` — Admin product detail with variants/media/measurements
-`PATCH /api/v1/admin/products/:id` — Partial product update
-`POST /api/v1/admin/products/:id/publish` — Set status PUBLISHED
-`POST /api/v1/admin/products/:id/archive` — Set status ARCHIVED
 
 ## Proposed route families — NOT implemented or final
 | Route family | Client | Example operations / DTO decisions |

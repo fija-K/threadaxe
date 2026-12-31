@@ -1,5 +1,6 @@
 import { NextRequest } from "next/server";
-import { getDb } from "@/lib/db";
+import { db } from "@/lib/db";
+import { auth, requireRole, AUTH_ROLES } from "@/lib/auth";
 import {
   AdminProductDto,
   CreateProductInput,
@@ -20,6 +21,10 @@ function errorResponse(
   const rid = requestId();
   const body: ApiError = { error: { code, message, requestId: rid, ...(details ? { details } : {}) } };
   return Response.json(body, { status });
+}
+
+async function getSession(req: NextRequest) {
+  return await auth.api.getSession({ headers: req.headers });
 }
 
 function productToAdminDto(p: any): AdminProductDto {
@@ -72,8 +77,13 @@ export async function GET(
   _req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
+  const session = await getSession(_req);
+  const roleCheck = requireRole(session, [AUTH_ROLES.OWNER, AUTH_ROLES.STAFF]);
+  if (!roleCheck.allowed) {
+    return errorResponse(roleCheck.code!, "Unauthorized", roleCheck.status);
+  }
+
   try {
-    const db = getDb();
     const { id } = await params;
 
     const product = await db.product.findUnique({
@@ -96,8 +106,13 @@ export async function PATCH(
   req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
+  const session = await getSession(req);
+  const roleCheck = requireRole(session, [AUTH_ROLES.OWNER, AUTH_ROLES.STAFF]);
+  if (!roleCheck.allowed) {
+    return errorResponse(roleCheck.code!, "Unauthorized", roleCheck.status);
+  }
+
   try {
-    const db = getDb();
     const { id } = await params;
     const body = (await req.json()) as Partial<CreateProductInput>;
 

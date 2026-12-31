@@ -1,5 +1,5 @@
 import { NextRequest } from "next/server";
-import { getDb } from "@/lib/db";
+import { db } from "@/lib/db";
 import {
   CatalogQuery,
   Measurements,
@@ -64,7 +64,6 @@ function productToStorefront(p: any): StorefrontProduct {
 
 export async function GET(req: NextRequest) {
   try {
-    const db = getDb();
     const { searchParams } = new URL(req.url);
     const category = searchParams.get("category") || undefined;
     const collection = searchParams.get("collection") || undefined;

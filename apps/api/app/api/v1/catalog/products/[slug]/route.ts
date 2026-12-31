@@ -1,5 +1,5 @@
 import { NextRequest } from "next/server";
-import { getDb } from "@/lib/db";
+import { db } from "@/lib/db";
 import { StorefrontProduct, Measurements, ApiSuccess, ApiError } from "@threadaxe/shared";
 
 function requestId() {
@@ -57,7 +57,6 @@ export async function GET(
   { params }: { params: Promise<{ slug: string }> }
 ) {
   try {
-    const db = getDb();
     const { slug } = await params;
 
     const product = await db.product.findUnique({

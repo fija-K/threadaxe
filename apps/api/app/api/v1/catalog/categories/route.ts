@@ -1,5 +1,5 @@
 import { NextRequest } from "next/server";
-import { getDb } from "@/lib/db";
+import { db } from "@/lib/db";
 import { CategoryDto, ApiSuccess, ApiError } from "@threadaxe/shared";
 
 function requestId() {
@@ -19,7 +19,6 @@ function errorResponse(
 
 export async function GET(_req: NextRequest) {
   try {
-    const db = getDb();
     const categories = await db.category.findMany({
       orderBy: { name: "asc" },
     });

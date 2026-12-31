@@ -13,6 +13,7 @@
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "@prisma/client": "^6.19.0",
+    "better-auth": "^1.0.0",
     "@threadaxe/shared": "workspace:*",
     "@threadaxe/database": "workspace:*",
     "@threadaxe/integrations": "workspace:*"
